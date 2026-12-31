@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ergo logic quiz</title>
-<meta name="description" content="A live logic quiz. Host a game, share the PIN, and everyone answers on their own phone. No login.">
+<title>Ergo Bollywood quiz</title>
+<meta name="description" content="A live Bollywood quiz. Host a game, share the PIN, and everyone answers on their own phone. No login.">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--sun:#ffcb2e;--deep:#f5b400;--ink:#1c1a2b;--card:#fffdf6;--red:#d9321f;--a:#ff9ccb;--b:#8fd0ff;--c:#c9ec6a;--d:#ffa566}
@@ -48,7 +48,7 @@ main{min-height:100%;max-width:1080px;margin:auto;padding:20px max(16px,4vw) 36p
 </svg>
 <div class="col">
 <h1>Ergo</h1>
-<p>A live logic quiz. One person hosts, everyone answers on their own phone, and quick correct answers score the most.</p>
+<p>A live Bollywood quiz with a logic twist. One person hosts, everyone answers on their own phone, and quick correct answers score the most.</p>
 <form class="pin" id="joinf"><input id="pin" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="Game PIN" aria-label="Game PIN"><button class="go">Join</button></form>
 <p class="err" id="herr" role="alert"></p>
 <div class="two"><button id="hostb">Host a game</button><button id="solob">Play solo</button></div>
@@ -2442,44 +2442,44 @@ window.claude={use:async n=>({room:{join},db,user:{id:async()=>'me'}})[n]??null}
 <script>
 {
 // Built-in questions: [pack, question, [correct answer first, then wrong ones], explanation]
-const PACKS={pat:'Patterns',ded:'Deduction',num:'Number traps',rid:'Riddles',my:'My questions'};
+const PACKS={pat:'Odd one out',ded:'Name the film',num:'Years and numbers',rid:'Filmi logic',my:'My questions'};
 const BANK=[
-['pat','What comes next?\n2, 6, 12, 20, 30, …',['42','40','36','44'],'The gaps grow by 2 each time: 4, 6, 8, 10, then 12.'],
-['pat','What comes next?\n3, 4, 6, 9, 13, …',['18','17','19','16'],'Add 1, then 2, then 3, then 4, then 5.'],
-['pat','What comes next?\nJ, F, M, A, M, J, …',['J','A','S','M'],'They are the first letters of the months. July follows June.'],
-['pat','What comes next?\nO, T, T, F, F, S, S, …',['E','N','T','S'],'One, Two, Three, Four, Five, Six, Seven, Eight.'],
-['pat','What comes next?\nAZ, BY, CX, …',['DW','DV','EW','DX'],'The first letter moves forward while the second moves backward.'],
-['pat','What comes next?\n4, 9, 25, 49, 121, …',['169','144','196','225'],'These are the squares of the primes 2, 3, 5, 7, 11 and 13.'],
-['pat','What comes next?\n1, 11, 21, 1211, 111221, …',['312211','112211','211211','311221'],'Each term reads the last one aloud. 111221 is three 1s, two 2s, one 1.'],
-['pat','Which number does not belong?\n8, 27, 64, 100',['100','8','27','64'],'The others are cubes: 2, 3 and 4 cubed.'],
-['pat','What comes next?\n1, 2, 6, 24, 120, …',['720','240','600','480'],'Multiply by 2, 3, 4, 5, then 6.'],
-['ded','All bloops are razzies. All razzies are lazzies. What must be true?',['All bloops are lazzies','All lazzies are bloops','No lazzies are bloops','Some razzies are not lazzies'],'Bloops sit inside razzies, which sit inside lazzies.'],
-['ded','If it rains, the match is cancelled. The match was not cancelled. So…',['It did not rain','It rained','It may have rained','Nothing follows'],'Rain would have forced a cancellation, so there was no rain.'],
-['ded','If it rains, the street gets wet. The street is wet. So…',['We cannot tell if it rained','It rained','It did not rain','It is raining now'],'Something else, such as a sprinkler, could have wet the street.'],
-['ded','Ann is taller than Bo. Cy is shorter than Bo. Dee is taller than Ann. Who is second tallest?',['Ann','Bo','Cy','Dee'],'From tallest to shortest: Dee, Ann, Bo, Cy.'],
-['ded','Knights always tell the truth and knaves always lie. A says of A and B: “We are both knaves.” What are they?',['A is a knave, B is a knight','Both are knaves','Both are knights','A is a knight, B is a knave'],'A knight could never say it, so A is lying. They are not both knaves, so B is a knight.'],
-['ded','Boxes labelled Apples, Oranges and Mixed are all labelled wrongly. You may take one fruit from one box. Which box lets you fix every label?',['Mixed','Apples','Oranges','Any of them'],'The Mixed box holds only one kind, so one fruit names it. The other two then follow.'],
-['ded','Each card has a letter on one side and a number on the other. You see E, K, 4, 7. Rule: a vowel always has an even number behind it. Which cards must you flip to test it?',['E and 7','E and 4','Only E','All four'],'Only a vowel with an odd number breaks the rule, so check the vowel and the odd number.'],
-['ded','Gold is in one of three boxes. Box 1 says “Gold is here.” Box 2 says “Gold is not here.” Box 3 says “Gold is not in box 1.” Only one label is true. Where is the gold?',['Box 2','Box 1','Box 3','Cannot be known'],'In box 2, only the third label is true. Either other box makes two labels true.'],
-['ded','Some cats are pets. All pets are loved. What must be true?',['Some cats are loved','All cats are loved','All loved things are pets','No cats are unloved'],'The cats that are pets must be loved. Nothing is said about the rest.'],
-['num','A bat and a ball cost $1.10 together. The bat costs $1.00 more than the ball. How much is the ball?',['5 cents','10 cents','1 cent','15 cents'],'A 5 cent ball and a $1.05 bat differ by exactly $1.00.'],
-['num','5 machines make 5 widgets in 5 minutes. How long do 100 machines need for 100 widgets?',['5 minutes','100 minutes','20 minutes','1 minute'],'Each machine makes one widget in 5 minutes, however many run together.'],
-['num','A lily patch doubles in size every day and covers the lake on day 48. When did it cover half the lake?',['Day 47','Day 24','Day 46','Day 12'],'It doubles daily, so it was half the size one day earlier.'],
-['num','A drawer holds 10 black and 10 white socks. In the dark, how many must you take to be sure of a matching pair?',['3','2','11','10'],'With two colors, any three socks must include a pair.'],
-['num','You have 8 identical balls, but one is heavier. What is the fewest weighings on a balance that always finds it?',['2','3','4','1'],'Weigh 3 against 3. That leaves at most 3 suspects, and one more weighing settles it.'],
-['num','Six people each shake hands once with everyone else. How many handshakes?',['15','30','36','12'],'6 × 5 counts every handshake twice, so halve 30.'],
-['num','A snail in a 10 m well climbs 3 m each day and slips 2 m each night. On which day does it get out?',['Day 8','Day 10','Day 7','Day 9'],'After 7 nights it is at 7 m. On day 8 it climbs the last 3 m.'],
-['num','A clock takes 5 seconds to strike 6. How long does it take to strike 12?',['11 seconds','10 seconds','12 seconds','6 seconds'],'Six strikes have 5 gaps of one second. Twelve strikes have 11 gaps.'],
-['num','What is the angle between the hands of a clock at 3:15?',['7.5°','0°','15°','5°'],'The hour hand has moved a quarter of the way from 3 to 4: a quarter of 30°.'],
-['rid','In a race, you overtake the person in second place. What place are you in now?',['Second','First','Third','Last'],'You take over their place. The leader is still ahead.'],
-['rid','A farmer has 17 sheep. All but 9 run away. How many are left?',['9','8','17','0'],'“All but 9” means that 9 stayed.'],
-['rid','“I have no brothers or sisters, but that man’s father is my father’s son.” Who is that man, if the speaker is male?',['His son','Himself','His father','His uncle'],'With no siblings, “my father’s son” is the speaker, so he is the man’s father.'],
-['rid','Mary’s father has five daughters: Nana, Nene, Nini, Nono and…?',['Mary','Nunu','Nina','Nona'],'Mary is his daughter too.'],
-['rid','How many months have 28 days?',['12','1','11','0'],'Every month has at least 28 days.'],
-['rid','If tomorrow is two days before Sunday, what day is it today?',['Thursday','Friday','Wednesday','Saturday'],'Two days before Sunday is Friday. If that is tomorrow, today is Thursday.'],
-['rid','A doctor gives you 3 pills and says to take one every half hour. How long until you have taken them all?',['1 hour','1.5 hours','2 hours','30 minutes'],'You take them at 0, 30 and 60 minutes.'],
-['rid','Two fathers and two sons catch one fish each. They catch only 3 fish in total. How?',['They are three people','One fish got away','One of them lied','Two shared a rod'],'A grandfather, his son and his grandson make two fathers and two sons.'],
-['rid','You are in a dark room with one match, a candle, an oil lamp and a stove. What do you light first?',['The match','The candle','The lamp','The stove'],'Nothing else will light without it.']
+['pat','Three of these share a lead actor. Which film does not belong?',['Swades','Lagaan','Dangal','3 Idiots'],'Swades stars Shah Rukh Khan. The others star Aamir Khan.'],
+['pat','Three of these share a director. Which film does not belong?',['Taare Zameen Par','Munna Bhai M.B.B.S.','3 Idiots','PK'],'Aamir Khan directed Taare Zameen Par. Rajkumar Hirani directed the others.'],
+['pat','Which film does not belong?',['Barfi!','Chak De! India','Dangal','Bhaag Milkha Bhaag'],'The others are sports films: hockey, wrestling and running.'],
+['pat','Which film does not belong?',['Queen','Neerja','Mary Kom','M.S. Dhoni: The Untold Story'],'The others are about real people. Queen is a made-up story.'],
+['pat','Think of the name of Shah Rukh Khan’s character. Which film does not belong?',['Dilwale Dulhania Le Jayenge','Dil To Pagal Hai','Kuch Kuch Hota Hai','Kabhi Khushi Kabhie Gham'],'He is Raj in Dilwale Dulhania Le Jayenge and Rahul in the others.'],
+['pat','Look only at the titles. Which one does not belong?',['Don','3 Idiots','2 States','Dus'],'The others contain a number. Dus is Hindi for ten.'],
+['pat','Three of these are built on a double role. Which film does not belong?',['Sholay','Ram Aur Shyam','Seeta Aur Geeta','ChaalBaaz'],'The others each have a lead star playing two lookalikes.'],
+['pat','Three of these share a director. Which film does not belong?',['Jodhaa Akbar','Devdas (2002)','Black','Padmaavat'],'Ashutosh Gowariker directed Jodhaa Akbar. Sanjay Leela Bhansali directed the others.'],
+['pat','Three of these played the thief in a Dhoom film. Who does not belong?',['Saif Ali Khan','John Abraham','Hrithik Roshan','Aamir Khan'],'John was in Dhoom, Hrithik in Dhoom 2 and Aamir in Dhoom 3.'],
+['ded','A village bets its taxes on a cricket match against British officers. Which film?',['Lagaan','Swades','Iqbal','Mother India'],'If the villagers win, they pay no lagaan (land tax) for three years.'],
+['ded','A retired policeman hires two small-time crooks to catch the bandit who took his arms. Which film?',['Sholay','Deewaar','Zanjeer','Karan Arjun'],'Thakur hires Jai and Veeru to capture Gabbar Singh.'],
+['ded','Her wedding is called off, so she goes on the honeymoon alone, to Paris and Amsterdam. Which film?',['Queen','Cocktail','English Vinglish','Tanu Weds Manu'],'Kangana Ranaut plays Rani, whose name means queen.'],
+['ded','A homemaker who sells laddoos secretly joins a language class in New York. Which film?',['English Vinglish','Kal Ho Naa Ho','Queen','Hichki'],'Sridevi plays Shashi, who learns English in four weeks.'],
+['ded','Three friends on a trip through Spain each pick an adventure sport for all to try. Which film?',['Zindagi Na Milegi Dobara','Dil Chahta Hai','Dil Dhadakne Do','Yeh Jawaani Hai Deewani'],'They go deep-sea diving, skydiving and running with the bulls.'],
+['ded','A visitor from space loses the device that calls his ship and starts asking awkward questions about God. Which film?',['PK','Koi… Mil Gaya','Krrish','Ra.One'],'Aamir Khan plays the stranded alien.'],
+['ded','A pianist pretends to be blind, then “sees” a murder scene. Which film?',['Andhadhun','Kaabil','Black','Fanaa'],'Ayushmann Khurrana plays Akash, the pianist.'],
+['ded','A pregnant woman searches Kolkata for her missing husband as Durga Puja nears. Which film?',['Kahaani','Piku','Parineeta','Talaash'],'Vidya Balan plays Vidya Bagchi.'],
+['ded','A film-loving cable operator uses what he learned from movies to build his family an alibi. Which film?',['Drishyam','Badla','Talvar','Raazi'],'Ajay Devgn plays Vijay Salgaonkar in the Hindi version.'],
+['num','Which of these films came out first?',['Mother India','Mughal-e-Azam','Sholay','Deewaar'],'Mother India is from 1957, Mughal-e-Azam from 1960, and the other two from 1975.'],
+['num','The Dhoom films came out in 2004, 2006 and…?',['2013','2008','2010','2016'],'Dhoom 3 arrived in December 2013, seven years after Dhoom 2.'],
+['num','Put these in order, oldest first: Kuch Kuch Hota Hai (KKHH), Kabhi Khushi Kabhie Gham (K3G), Dilwale Dulhania Le Jayenge (DDLJ).',['DDLJ, KKHH, K3G','KKHH, DDLJ, K3G','DDLJ, K3G, KKHH','K3G, KKHH, DDLJ'],'They came out in 1995, 1998 and 2001.'],
+['num','Lagaan came out in 2001. 3 Idiots followed eight years later. Which year was that?',['2009','2008','2010','2007'],'2001 + 8 = 2009.'],
+['num','Add up the numbers in these titles:\n3 Idiots + 2 States + Dus',['15','5','14','12'],'Dus means ten, so 3 + 2 + 10 = 15.'],
+['num','Sholay opened in August 1975. Which birthday did it reach in August 2025?',['50th','45th','55th','40th'],'2025 − 1975 = 50.'],
+['num','In Sholay, both sides of Jai’s coin are the same. What is the chance that it lands on that side?',['100%','50%','25%','0%'],'With two identical sides, no other result is possible. That is Jai’s secret.'],
+['num','Which of these films is the most recent?',['Pathaan','Dangal','Bajrangi Bhaijaan','PK'],'PK is from 2014, Bajrangi Bhaijaan 2015, Dangal 2016 and Pathaan 2023.'],
+['num','Which sequel took the longest to arrive after the first film?',['Gadar 2','Phir Hera Pheri','Lage Raho Munna Bhai','Dhoom 2'],'Gadar 2 took 22 years (2001 to 2023). The others took six, three and two.'],
+['rid','Every film on Riya’s list stars Salman Khan. Dangal does not star him. So…',['Dangal is not on her list','Dangal is on her list','All Salman films are on her list','Nothing follows'],'If Dangal were on the list, it would have to star Salman.'],
+['rid','Your film overtakes the one in second place at the box office. What place is it in now?',['Second','First','Third','Fourth'],'It takes over second place. The top film is still ahead.'],
+['rid','Which actor links these three films?\nKrrish, Jodhaa Akbar, Zindagi Na Milegi Dobara',['Hrithik Roshan','Farhan Akhtar','Abhay Deol','Abhishek Bachchan'],'Hrithik is the only one of the four in all three films.'],
+['rid','Which actor links these three films?\nPiku, Padmaavat, Chennai Express',['Deepika Padukone','Priyanka Chopra','Katrina Kaif','Anushka Sharma'],'Deepika plays Piku, Padmavati and Meenamma.'],
+['rid','Which actor links these three films?\nSholay, Deewaar, Piku',['Amitabh Bachchan','Dharmendra','Shashi Kapoor','Irrfan Khan'],'The others appear in only one of the three.'],
+['rid','Amar, Akbar and Anthony each watch a different film: Don, Deewaar or Sholay. Amar skips Don and Sholay. Akbar skips Sholay. Who watches Sholay?',['Anthony','Amar','Akbar','Nobody'],'Amar must watch Deewaar, so Akbar gets Don and Anthony gets Sholay.'],
+['rid','Three boxes of DVDs are labelled Comedy, Action and Mixed. Every label is wrong. You may look at one DVD from one box. Which box lets you fix all the labels?',['Mixed','Comedy','Action','Any of them'],'The Mixed box holds only one kind, so one DVD names it. The other two then follow.'],
+['rid','Raj is taller than Rahul. Prem is shorter than Rahul. Vijay is taller than Raj. Who is second tallest?',['Raj','Rahul','Prem','Vijay'],'From tallest to shortest: Vijay, Raj, Rahul, Prem.'],
+['rid','Say Jai always tells the truth and Veeru always lies. One of them says, “I am Veeru.” Who said it?',['Neither could say it','Jai','Veeru','Either one'],'From Jai it would be a lie, and from Veeru it would be the truth.']
 ].map(([p,q,o,w])=>({p,q,o,w}));
 
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -2635,7 +2635,7 @@ const draft=()=>{if(screen==='write'&&$('fq'))ses('draft',edit={id:edit?.id,q:$(
 const busy=async(b,t,f)=>{const o=b?.textContent;if(b){b.disabled=true;b.textContent=t}try{await f()}catch(e){if(b?.isConnected){b.disabled=false;b.textContent=o}const m=e?.message||'Something went wrong. Try again.';($('err')||$('herr')).textContent=m}};
 const nick=()=>{name=$('nick').value.trim().slice(0,14);if(!name){$('err').textContent='Type a nickname first.';return false}loc('name',name);return true};
 const startSolo=()=>{if(!pool(opt.packs).length)return;newH('solo','');screen='game';begin()};
-const D={quit,async invite(){const url=inviteUrl(),say=m=>{if($('err'))$('err').textContent=m};if(navigator.share)try{return await navigator.share({title:'Ergo logic quiz',text:'Join my quiz. PIN '+H.pin,url})}catch(e){if(e.name==='AbortError')return}
+const D={quit,async invite(){const url=inviteUrl(),say=m=>{if($('err'))$('err').textContent=m};if(navigator.share)try{return await navigator.share({title:'Ergo Bollywood quiz',text:'Join my Bollywood quiz. PIN '+H.pin,url})}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(url);say('Link copied.')}catch{say(url)}},mute(){mute=!mute;loc('mute',mute);render()},
  next(){next();if(H?.ph==='end'&&mode==='solo'){}},
  solo:startSolo,again:startSolo,cancel(){edit=null;ses('draft',null);render()},
