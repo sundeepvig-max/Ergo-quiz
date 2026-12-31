@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Filmi Quiz</title>
 <meta name="theme-color" content="#b8145f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Filmi Quiz">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="description" content="A live Bollywood quiz. Host a game, share the PIN, and everyone answers on their own phone. No login.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;700;800&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
@@ -60,6 +65,8 @@ main{min-height:100%;max-width:1080px;margin:auto;padding:20px max(16px,4vw) 36p
 <form class="pin" id="joinf"><input id="pin" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="Game PIN" aria-label="Game PIN"><button class="go">Join</button></form>
 <p class="err" id="herr" role="alert"></p>
 <div class="two"><button id="hostb">Host a game</button><button id="solob">Play solo</button></div>
+<div class="two" id="extra"><button id="fsb" hidden>Full screen</button><button id="instb">Add to desktop</button></div>
+<div class="why" id="insth" role="status" hidden></div>
 <button class="link" id="writeb">Write your own questions</button>
 </div>
 </section>
@@ -114,6 +121,8 @@ input,textarea,select{color:var(--ink);border-color:var(--gold);color-scheme:lig
 .res{background:#08716a}.board li.me{outline-color:var(--gold)}
 .pod div>div{background:var(--gold);color:var(--ink)}
 .q .lv{border-radius:99px;padding:3px 14px;font-size:15px;font-weight:700;margin-bottom:10px;align-self:end}.q .lv+h2{align-self:start}.l1{background:#c9e265}.l2{background:#ffc23d}.l3{background:#c4182f;color:#fff}
+.top>span:first-of-type{white-space:nowrap}.ics{display:flex;gap:8px}.ics button{width:44px;padding:0;display:grid;place-items:center}
+:fullscreen,:-webkit-full-screen{background:#5b0733;overflow-y:auto}
 </style>
 <section id="app" hidden></section>
 </main>
@@ -2787,7 +2796,23 @@ const playing=()=>mode==='player'||mode==='solo'||!!H?.P[pid];
 const answer=i=>{if(V?.ph!=='q'||my?.k===V.k||!playing()||i>=V.o.length)return;const ms=Math.round(performance.now()-startAt);if(ms>V.lim*1000)return;my={k:V.k,c:i,ms};beep(440);
  if(mode==='player')room.presence({a:[V.k,i,ms]}).catch(()=>{});render();if(H)record(pid,i,ms)};
 const go=s=>{screen=s;$('herr').textContent='';render()};
-const bar=t=>`<div class="top"><button data-do="quit">Leave</button><span>${t}</span><button data-do="mute" aria-pressed="${mute}">${mute?'Sound off':'Sound on'}</button></div>`;
+const ico=d=>`<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const root=document.documentElement,reqFs=root.requestFullscreen||root.webkitRequestFullscreen,canFs=!!reqFs&&(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const fsIco=()=>ico(isFs()?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');
+const flipFs=async()=>{try{await(isFs()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):reqFs.call(root))}catch{}};
+const showFs=()=>{document.querySelectorAll('.fs').forEach(b=>{b.innerHTML=fsIco();b.setAttribute('aria-label',isFs()?'Leave full screen':'Full screen')});$('fsb').textContent=isFs()?'Leave full screen':'Full screen'};
+for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,showFs);
+$('fsb').hidden=!canFs;$('fsb').onclick=flipFs;
+// Desktop or home screen shortcut
+let inst=null;const alone=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone;
+const phone=/Android|iPhone|iPad/i.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+if(phone)$('instb').textContent='Add to home screen';$('instb').hidden=!!alone;
+const lay=()=>{const n=[$('fsb'),$('instb')].filter(b=>!b.hidden).length;$('extra').hidden=!n;$('extra').style.gridTemplateColumns=n===1?'1fr':''};lay();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e});addEventListener('appinstalled',()=>{inst=null;$('instb').hidden=true;$('insth').hidden=true;lay()});
+$('instb').onclick=async()=>{if(inst){const p=inst;inst=null;try{await p.prompt()}catch{}return}
+ const u=navigator.userAgent,h=$('insth');h.textContent=/iPhone|iPad/.test(u)||(phone&&/Mac/.test(u))?'Tap the Share button in Safari, then “Add to Home Screen”.':/Android/.test(u)?'Open the browser menu, then tap “Add to Home screen” or “Install app”.':/Edg\//.test(u)?'Open the browser menu (…), then More tools, Apps, “Install this site as an app”.':/Chrome\//.test(u)?'Open the browser menu (⋮), then “Cast, save and share”, then “Install page as app” or “Create shortcut”.':/Mac/.test(u)&&/Safari/.test(u)&&!/Firefox/.test(u)?'In Safari’s menu bar, choose File, then “Add to Dock”.':'Drag the icon to the left of the web address onto your desktop.';h.hidden=!h.hidden};
+const bar=t=>`<div class="top"><button data-do="quit">Leave</button><span>${t}</span><span class="ics"><button data-do="mute" aria-pressed="${!mute}" aria-label="Sound" title="Sound">${ico(mute?'M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6':'M4 9h4l5-4v14l-5-4H4zM16.5 9q2.5 3 0 6M19 6.500q4.500 5.500 0 11')}</button>${canFs?`<button data-do="fs" class="fs" aria-label="Full screen" title="Full screen (F)">${fsIco()}</button>`:''}</span></div>`;
 const pill=()=>LEV[V.d]?`<span class="lv l${V.d}">${LEV[V.d]}</span>`:'';
 const brd=()=>V.n<=10||(V.i+1)%5===0;
 const fin=()=>H&&V.n>10&&V.i<V.n-1?'<button class="link" data-do="finish">Finish now and show the results</button>':'';
@@ -2859,7 +2884,7 @@ const draft=()=>{if(screen==='write'&&$('fq'))ses('draft',edit={id:edit?.id,q:$(
 const busy=async(b,t,f)=>{const o=b?.textContent;if(b){b.disabled=true;b.textContent=t}try{await f()}catch(e){if(b?.isConnected){b.disabled=false;b.textContent=o}const m=e?.message||'Something went wrong. Try again.';($('err')||$('herr')).textContent=m}};
 const nick=()=>{name=$('nick').value.trim().slice(0,14);if(!name){$('err').textContent='Type a nickname first.';return false}loc('name',name);return true};
 const startSolo=()=>{if(!ready().length)return;newH('solo','');screen='game';begin()};
-const D={quit,finish(){if(H?.ph==='show'||H?.ph==='board'){H.qs.length=H.i+1;setPh('end')}},async invite(){const url=inviteUrl(),say=m=>{if($('err'))$('err').textContent=m};if(navigator.share)try{return await navigator.share({title:'Filmi Quiz',text:'Join my Bollywood quiz. PIN '+H.pin,url})}catch(e){if(e.name==='AbortError')return}
+const D={quit,fs:flipFs,finish(){if(H?.ph==='show'||H?.ph==='board'){H.qs.length=H.i+1;setPh('end')}},async invite(){const url=inviteUrl(),say=m=>{if($('err'))$('err').textContent=m};if(navigator.share)try{return await navigator.share({title:'Filmi Quiz',text:'Join my Bollywood quiz. PIN '+H.pin,url})}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(url);say('Link copied.')}catch{say(url)}},mute(){mute=!mute;loc('mute',mute);render()},
  next(){next();if(H?.ph==='end'&&mode==='solo'){}},
  solo:startSolo,again:startSolo,cancel(){edit=null;ses('draft',null);render()},
@@ -2875,7 +2900,7 @@ $('app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('app').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='qf')saveQ();else if(nick())busy($('nickgo'),'Joining…',()=>joinLive(S.pin))});
 $('app').addEventListener('input',()=>{if(screen==='setup'&&$('nick'))name=$('nick').value;draft()});
 $('app').addEventListener('change',e=>{if(screen!=='setup')return;const t=e.target,d=t.dataset,id=t.id;if(d.pack)opt.packs=t.checked?[...new Set([...opt.packs,d.pack])]:opt.packs.filter(p=>p!==d.pack);else if(d.l)opt.lev=d.l;else if(d.n)opt.n=+d.n;else if(d.t)opt.lim=+d.t;else if(id==='hplay')opt.play=t.checked;else return;loc('opt',opt);render();$(id)?.focus()});
-addEventListener('keydown',e=>{if(screen!=='game'||e.ctrlKey||e.metaKey||e.altKey)return;const i='1234'.indexOf(e.key),j='abcd'.indexOf(e.key.toLowerCase());if(e.key.length===1&&(i>=0||j>=0))answer(i>=0?i:j);else if(e.key==='Enter'&&!e.repeat&&H&&V?.ph!=='q'&&e.target.tagName!=='BUTTON'&&$('app').querySelector('[data-do=next]'))next()});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key.toLowerCase()==='f'&&canFs&&!e.repeat&&!/INPUT|TEXTAREA/.test(e.target.tagName))return flipFs();if(screen!=='game')return;const i='1234'.indexOf(e.key),j='abcd'.indexOf(e.key.toLowerCase());if(e.key.length===1&&(i>=0||j>=0))answer(i>=0?i:j);else if(e.key==='Enter'&&!e.repeat&&H&&V?.ph!=='q'&&e.target.tagName!=='BUTTON'&&$('app').querySelector('[data-do=next]'))next()});
 // personal best, checked once when a solo game ends
 S.game=(g=>function(){if(mode==='solo'&&V?.ph==='end'&&H.best===undefined){const s=H.P[pid].score,b=loc('best'+H.qs.length)||0;H.best=s>b;if(s>b)loc('best'+H.qs.length,s)}return g.call(S)})(S.game);
 
