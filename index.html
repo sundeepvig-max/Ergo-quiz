@@ -113,6 +113,7 @@ input,textarea,select{color:var(--ink);border-color:var(--gold);color-scheme:lig
 .ans>*{color:var(--ink)}.ans b,.ans em{color:var(--ink)}.ans b{color:#fff}.ans .pick{outline-color:var(--cream)}.ans>.dim{opacity:1;background:#cba6b8}
 .res{background:#08716a}.board li.me{outline-color:var(--gold)}
 .pod div>div{background:var(--gold);color:var(--ink)}
+.q .lv{border-radius:99px;padding:3px 14px;font-size:15px;font-weight:700;margin-bottom:10px;align-self:end}.q .lv+h2{align-self:start}.l1{background:#c9e265}.l2{background:#ffc23d}.l3{background:#c4182f;color:#fff}
 </style>
 <section id="app" hidden></section>
 </main>
@@ -2474,68 +2475,219 @@ window.claude={use:async n=>({room:{join},db,user:{id:async()=>'me'}})[n]??null}
 {
 // Built-in questions: [pack, question, [correct answer first, then wrong ones], explanation]
 const PACKS={pat:'Guess the movie',ded:'Guess the star',num:'Guess the song',rid:'Dialogues and characters',my:'My questions'};
+// [pack, level 1-3, question, [correct, wrong, wrong, wrong], note]
 const BANK=[
-['pat','Guess the movie:\nVillagers play cricket against British officers to get out of paying tax.',['Lagaan','Swades','Iqbal','Mother India'],'Lagaan (2001) stars Aamir Khan as Bhuvan.'],
-['pat','Guess the movie:\nJai and Veeru are hired to catch the bandit Gabbar Singh.',['Sholay','Deewaar','Zanjeer','Karan Arjun'],'Sholay (1975) stars Amitabh Bachchan and Dharmendra.'],
-['pat','Guess the movie:\nHer wedding is called off, so she goes on her honeymoon alone.',['Queen','Cocktail','Highway','Tanu Weds Manu'],'Kangana Ranaut plays Rani, who travels to Paris and Amsterdam.'],
-['pat','Guess the movie:\nThree friends take a road trip through Spain.',['Zindagi Na Milegi Dobara','Dil Chahta Hai','Dil Dhadakne Do','Yeh Jawaani Hai Deewani'],'Hrithik Roshan, Farhan Akhtar and Abhay Deol play the friends.'],
-['pat','Guess the movie:\nAn alien is stranded on Earth and asks questions about God.',['PK','Koi… Mil Gaya','Krrish','Ra.One'],'Aamir Khan plays the alien in PK (2014).'],
-['pat','Guess the movie:\nA father trains his daughters to become champion wrestlers.',['Dangal','Sultan','Mary Kom','Panga'],'Dangal (2016) is based on the Phogat family.'],
-['pat','Guess the movie:\nShah Rukh Khan coaches the Indian women’s hockey team.',['Chak De! India','Swades','Gold','Jab Tak Hai Jaan'],'He plays coach Kabir Khan.'],
-['pat','Guess the movie:\nThree engineering students deal with a strict principal called Virus.',['3 Idiots','Chhichhore','Student of the Year','Rang De Basanti'],'Boman Irani plays Virus.'],
-['pat','Guess the movie:\nA man takes a lost little girl from India back to her home in Pakistan.',['Bajrangi Bhaijaan','Veer-Zaara','Tiger Zinda Hai','Raazi'],'Salman Khan plays Pawan and Harshaali Malhotra plays Munni.'],
-['pat','Guess the movie:\nAn art teacher helps a boy with dyslexia.',['Taare Zameen Par','Black','Hichki','Paa'],'Aamir Khan plays the teacher, and Darsheel Safary plays Ishaan.'],
-['pat','Guess the movie:\nRaj and Simran fall in love on a train trip across Europe.',['Dilwale Dulhania Le Jayenge','Dil To Pagal Hai','Kuch Kuch Hota Hai','Mohabbatein'],'Shah Rukh Khan and Kajol star in this 1995 classic.'],
-['pat','Guess the movie:\nA pianist who pretends to be blind walks in on a murder.',['Andhadhun','Kaabil','Fanaa','Badla'],'Ayushmann Khurrana plays the pianist and Tabu also stars.'],
-['pat','Guess the movie:\nA pregnant woman searches Kolkata for her missing husband.',['Kahaani','Piku','Parineeta','Barfi!'],'Vidya Balan stars in Kahaani (2012).'],
-['pat','Guess the movie:\nA family man uses movie plots to build an alibi for his family.',['Drishyam','Talvar','Special 26','Raazi'],'Ajay Devgn plays Vijay Salgaonkar.'],
+['pat',1,'Guess the movie:\nVillagers play cricket against British officers to get out of paying tax.',['Lagaan','Swades','Iqbal','Mother India'],'Lagaan (2001) stars Aamir Khan as Bhuvan.'],
+['pat',1,'Guess the movie:\nJai and Veeru are hired to catch the bandit Gabbar Singh.',['Sholay','Deewaar','Zanjeer','Karan Arjun'],'Sholay (1975) stars Amitabh Bachchan and Dharmendra.'],
+['pat',1,'Guess the movie:\nHer wedding is called off, so she goes on her honeymoon alone.',['Queen','Cocktail','Highway','Tanu Weds Manu'],'Kangana Ranaut plays Rani, who travels to Paris and Amsterdam.'],
+['pat',1,'Guess the movie:\nThree friends take a road trip through Spain.',['Zindagi Na Milegi Dobara','Dil Chahta Hai','Dil Dhadakne Do','Yeh Jawaani Hai Deewani'],'Hrithik Roshan, Farhan Akhtar and Abhay Deol play the friends.'],
+['pat',1,'Guess the movie:\nAn alien is stranded on Earth and asks questions about God.',['PK','Koi… Mil Gaya','Krrish','Ra.One'],'Aamir Khan plays the alien in PK (2014).'],
+['pat',1,'Guess the movie:\nA father trains his daughters to become champion wrestlers.',['Dangal','Sultan','Mary Kom','Panga'],'Dangal (2016) is based on the Phogat family.'],
+['pat',1,'Guess the movie:\nShah Rukh Khan coaches the Indian women’s hockey team.',['Chak De! India','Swades','Gold','Jab Tak Hai Jaan'],'He plays coach Kabir Khan.'],
+['pat',1,'Guess the movie:\nThree engineering students deal with a strict principal called Virus.',['3 Idiots','Chhichhore','Student of the Year','Rang De Basanti'],'Boman Irani plays Virus.'],
+['pat',1,'Guess the movie:\nA man takes a lost little girl from India back to her home in Pakistan.',['Bajrangi Bhaijaan','Veer-Zaara','Tiger Zinda Hai','Raazi'],'Salman Khan plays Pawan and Harshaali Malhotra plays Munni.'],
+['pat',1,'Guess the movie:\nAn art teacher helps a boy with dyslexia.',['Taare Zameen Par','Black','Hichki','Paa'],'Aamir Khan plays the teacher, and Darsheel Safary plays Ishaan.'],
+['pat',1,'Guess the movie:\nRaj and Simran fall in love on a train trip across Europe.',['Dilwale Dulhania Le Jayenge','Dil To Pagal Hai','Kuch Kuch Hota Hai','Mohabbatein'],'Shah Rukh Khan and Kajol star in this 1995 classic.'],
+['pat',1,'Guess the movie:\nA pianist who pretends to be blind walks in on a murder.',['Andhadhun','Kaabil','Fanaa','Badla'],'Ayushmann Khurrana plays the pianist and Tabu also stars.'],
+['pat',1,'Guess the movie:\nA pregnant woman searches Kolkata for her missing husband.',['Kahaani','Piku','Parineeta','Barfi!'],'Vidya Balan stars in Kahaani (2012).'],
+['pat',1,'Guess the movie:\nA family man uses movie plots to build an alibi for his family.',['Drishyam','Talvar','Special 26','Raazi'],'Ajay Devgn plays Vijay Salgaonkar.'],
 
-['ded','Guess the star:\nFans call him King Khan.',['Shah Rukh Khan','Salman Khan','Aamir Khan','Saif Ali Khan'],'He is also called the Badshah of Bollywood.'],
-['ded','Guess the star:\nHe is known as Big B.',['Amitabh Bachchan','Abhishek Bachchan','Bobby Deol','Boman Irani'],'He is also the longtime host of Kaun Banega Crorepati.'],
-['ded','Guess the star:\nThe press calls him Mr. Perfectionist.',['Aamir Khan','Akshay Kumar','Hrithik Roshan','Ajay Devgn'],'He is known for long preparation for each role.'],
-['ded','Guess the star:\nShe played the talkative Geet in Jab We Met.',['Kareena Kapoor','Katrina Kaif','Preity Zinta','Rani Mukerji'],'Shahid Kapoor played opposite her as Aditya.'],
-['ded','Guess the star:\nHe plays the policeman Chulbul Pandey in Dabangg.',['Salman Khan','Ajay Devgn','Akshay Kumar','Ranveer Singh'],'Dabangg came out in 2010 and has two sequels.'],
-['ded','Guess the star:\nHe plays the masked superhero Krrish.',['Hrithik Roshan','Shah Rukh Khan','Tiger Shroff','Ranbir Kapoor'],'His father, Rakesh Roshan, directed the films.'],
-['ded','Guess the star:\nHe played Munna Bhai.',['Sanjay Dutt','Suniel Shetty','Arshad Warsi','Jackie Shroff'],'Arshad Warsi played his sidekick, Circuit.'],
-['ded','Guess the star:\nShe played the boxer Mary Kom on screen.',['Priyanka Chopra','Deepika Padukone','Taapsee Pannu','Anushka Sharma'],'The film Mary Kom came out in 2014.'],
-['ded','Guess the star:\nShe played the title role in Gangubai Kathiawadi.',['Alia Bhatt','Kiara Advani','Shraddha Kapoor','Deepika Padukone'],'Sanjay Leela Bhansali directed the 2022 film.'],
-['ded','Guess the star:\nHe played M.S. Dhoni in the film about the cricketer’s life.',['Sushant Singh Rajput','Ranveer Singh','Emraan Hashmi','Rajkummar Rao'],'M.S. Dhoni: The Untold Story came out in 2016.'],
-['ded','Guess the star:\nHe played Sanjay Dutt in Sanju.',['Ranbir Kapoor','Vicky Kaushal','Varun Dhawan','Shahid Kapoor'],'Vicky Kaushal played his best friend, Kamli.'],
-['ded','Guess the star:\nHe played Alauddin Khilji in Padmaavat.',['Ranveer Singh','Shahid Kapoor','Arjun Kapoor','Hrithik Roshan'],'Shahid Kapoor played the king, Ratan Singh.'],
-['ded','Guess the star:\nShe played Mastani in Bajirao Mastani.',['Deepika Padukone','Priyanka Chopra','Aishwarya Rai','Sonam Kapoor'],'Priyanka Chopra played Kashibai in the same film.'],
-['ded','Guess the star:\nShe is known as the Dream Girl of Bollywood.',['Hema Malini','Rekha','Zeenat Aman','Sridevi'],'She also starred in a 1977 film called Dream Girl.'],
-['ded','Guess the star:\nHe played Baburao in Hera Pheri.',['Paresh Rawal','Johnny Lever','Akshay Kumar','Suniel Shetty'],'Akshay Kumar played Raju and Suniel Shetty played Shyam.'],
+['ded',1,'Guess the star:\nFans call him King Khan.',['Shah Rukh Khan','Salman Khan','Aamir Khan','Saif Ali Khan'],'He is also called the Badshah of Bollywood.'],
+['ded',1,'Guess the star:\nHe is known as Big B.',['Amitabh Bachchan','Abhishek Bachchan','Bobby Deol','Boman Irani'],'He is also the longtime host of Kaun Banega Crorepati.'],
+['ded',1,'Guess the star:\nThe press calls him Mr. Perfectionist.',['Aamir Khan','Akshay Kumar','Hrithik Roshan','Ajay Devgn'],'He is known for long preparation for each role.'],
+['ded',1,'Guess the star:\nShe played the talkative Geet in Jab We Met.',['Kareena Kapoor','Katrina Kaif','Preity Zinta','Rani Mukerji'],'Shahid Kapoor played opposite her as Aditya.'],
+['ded',1,'Guess the star:\nHe plays the policeman Chulbul Pandey in Dabangg.',['Salman Khan','Ajay Devgn','Akshay Kumar','Ranveer Singh'],'Dabangg came out in 2010 and has two sequels.'],
+['ded',1,'Guess the star:\nHe plays the masked superhero Krrish.',['Hrithik Roshan','Shah Rukh Khan','Tiger Shroff','Ranbir Kapoor'],'His father, Rakesh Roshan, directed the films.'],
+['ded',1,'Guess the star:\nHe played Munna Bhai.',['Sanjay Dutt','Suniel Shetty','Arshad Warsi','Jackie Shroff'],'Arshad Warsi played his sidekick, Circuit.'],
+['ded',1,'Guess the star:\nShe played the boxer Mary Kom on screen.',['Priyanka Chopra','Deepika Padukone','Taapsee Pannu','Anushka Sharma'],'The film Mary Kom came out in 2014.'],
+['ded',1,'Guess the star:\nShe played the title role in Gangubai Kathiawadi.',['Alia Bhatt','Kiara Advani','Shraddha Kapoor','Deepika Padukone'],'Sanjay Leela Bhansali directed the 2022 film.'],
+['ded',1,'Guess the star:\nHe played M.S. Dhoni in the film about the cricketer’s life.',['Sushant Singh Rajput','Ranveer Singh','Emraan Hashmi','Rajkummar Rao'],'M.S. Dhoni: The Untold Story came out in 2016.'],
+['ded',1,'Guess the star:\nHe played Sanjay Dutt in Sanju.',['Ranbir Kapoor','Vicky Kaushal','Varun Dhawan','Shahid Kapoor'],'Vicky Kaushal played his best friend, Kamli.'],
+['ded',1,'Guess the star:\nHe played Alauddin Khilji in Padmaavat.',['Ranveer Singh','Shahid Kapoor','Arjun Kapoor','Hrithik Roshan'],'Shahid Kapoor played the king, Ratan Singh.'],
+['ded',1,'Guess the star:\nShe played Mastani in Bajirao Mastani.',['Deepika Padukone','Priyanka Chopra','Aishwarya Rai','Sonam Kapoor'],'Priyanka Chopra played Kashibai in the same film.'],
+['ded',1,'Guess the star:\nShe is known as the Dream Girl of Bollywood.',['Hema Malini','Rekha','Zeenat Aman','Sridevi'],'She also starred in a 1977 film called Dream Girl.'],
+['ded',1,'Guess the star:\nHe played Baburao in Hera Pheri.',['Paresh Rawal','Johnny Lever','Akshay Kumar','Suniel Shetty'],'Akshay Kumar played Raju and Suniel Shetty played Shyam.'],
 
-['num','Which movie is this song from?\n“Chaiyya Chaiyya”',['Dil Se..','Dil To Pagal Hai','Taal','Josh'],'Shah Rukh Khan and Malaika Arora dance on top of a moving train.'],
-['num','Which movie is this song from?\n“Tum Hi Ho”',['Aashiqui 2','Ek Villain','Rockstar','Murder 2'],'Arijit Singh sang it for Aditya Roy Kapur and Shraddha Kapoor’s film.'],
-['num','Which movie is this song from?\n“Munni Badnaam Hui”',['Dabangg','Wanted','Ready','Singham'],'Malaika Arora dances to it with Salman Khan.'],
-['num','Which movie is this song from?\n“Sheila Ki Jawani”',['Tees Maar Khan','Dhoom 3','Race 2','Bang Bang!'],'Katrina Kaif stars in the song.'],
-['num','Which movie is this song from?\n“Dola Re Dola”',['Devdas','Padmaavat','Umrao Jaan','Kalank'],'Aishwarya Rai and Madhuri Dixit dance together.'],
-['num','Which movie is this song from?\n“Badtameez Dil”',['Yeh Jawaani Hai Deewani','Student of the Year','Cocktail','Besharam'],'Ranbir Kapoor leads the dance.'],
-['num','Which movie is this song from?\n“Lungi Dance”',['Chennai Express','Happy New Year','Ra.One','Boss'],'Yo Yo Honey Singh made it as a tribute to Rajinikanth.'],
-['num','Which movie is this song from?\n“Yeh Dosti”',['Sholay','Yaarana','Dostana','Don'],'Jai and Veeru sing it on a motorcycle with a sidecar.'],
-['num','Which movie is this song from?\n“Channa Mereya”',['Ae Dil Hai Mushkil','Tamasha','Kabir Singh','Kapoor & Sons'],'Ranbir Kapoor sings it at Anushka Sharma’s wedding.'],
-['num','Which movie is this song from?\n“Apna Time Aayega”',['Gully Boy','Street Dancer 3D','ABCD 2','Simmba'],'Ranveer Singh raps it himself.'],
-['num','Which movie is this song from?\n“Kesariya”',['Brahmastra','Shamshera','Bhediya','Raazi'],'It features Ranbir Kapoor and Alia Bhatt.'],
-['num','Which movie is this song from?\n“Desi Girl”',['Dostana','Fashion','Bachna Ae Haseeno','Dil Dhadakne Do'],'Priyanka Chopra dances with Abhishek Bachchan and John Abraham.'],
-['num','Which movie is this song from?\n“Gerua”',['Dilwale','My Name Is Khan','Raees','Fan'],'Shah Rukh Khan and Kajol filmed it in Iceland.'],
-['num','Which star danced to “Ek Do Teen” in Tezaab?',['Madhuri Dixit','Sridevi','Juhi Chawla','Raveena Tandon'],'The 1988 song made her a star.'],
-['num','Which movie is this song from?\n“Pyar Kiya To Darna Kya”',['Mughal-e-Azam','Pakeezah','Mother India','Anarkali'],'Madhubala dances to it in a hall of mirrors.'],
+['num',1,'Which movie is this song from?\n“Chaiyya Chaiyya”',['Dil Se..','Dil To Pagal Hai','Taal','Josh'],'Shah Rukh Khan and Malaika Arora dance on top of a moving train.'],
+['num',1,'Which movie is this song from?\n“Tum Hi Ho”',['Aashiqui 2','Ek Villain','Rockstar','Murder 2'],'Arijit Singh sang it for Aditya Roy Kapur and Shraddha Kapoor’s film.'],
+['num',1,'Which movie is this song from?\n“Munni Badnaam Hui”',['Dabangg','Wanted','Ready','Singham'],'Malaika Arora dances to it with Salman Khan.'],
+['num',1,'Which movie is this song from?\n“Sheila Ki Jawani”',['Tees Maar Khan','Dhoom 3','Race 2','Bang Bang!'],'Katrina Kaif stars in the song.'],
+['num',1,'Which movie is this song from?\n“Dola Re Dola”',['Devdas','Padmaavat','Umrao Jaan','Kalank'],'Aishwarya Rai and Madhuri Dixit dance together.'],
+['num',1,'Which movie is this song from?\n“Badtameez Dil”',['Yeh Jawaani Hai Deewani','Student of the Year','Cocktail','Besharam'],'Ranbir Kapoor leads the dance.'],
+['num',1,'Which movie is this song from?\n“Lungi Dance”',['Chennai Express','Happy New Year','Ra.One','Boss'],'Yo Yo Honey Singh made it as a tribute to Rajinikanth.'],
+['num',1,'Which movie is this song from?\n“Yeh Dosti”',['Sholay','Yaarana','Dostana','Don'],'Jai and Veeru sing it on a motorcycle with a sidecar.'],
+['num',1,'Which movie is this song from?\n“Channa Mereya”',['Ae Dil Hai Mushkil','Tamasha','Kabir Singh','Kapoor & Sons'],'Ranbir Kapoor sings it at Anushka Sharma’s wedding.'],
+['num',1,'Which movie is this song from?\n“Apna Time Aayega”',['Gully Boy','Street Dancer 3D','ABCD 2','Simmba'],'Ranveer Singh raps it himself.'],
+['num',1,'Which movie is this song from?\n“Kesariya”',['Brahmastra','Shamshera','Bhediya','Raazi'],'It features Ranbir Kapoor and Alia Bhatt.'],
+['num',1,'Which movie is this song from?\n“Desi Girl”',['Dostana','Fashion','Bachna Ae Haseeno','Dil Dhadakne Do'],'Priyanka Chopra dances with Abhishek Bachchan and John Abraham.'],
+['num',1,'Which movie is this song from?\n“Gerua”',['Dilwale','My Name Is Khan','Raees','Fan'],'Shah Rukh Khan and Kajol filmed it in Iceland.'],
+['num',1,'Which star danced to “Ek Do Teen” in Tezaab?',['Madhuri Dixit','Sridevi','Juhi Chawla','Raveena Tandon'],'The 1988 song made her a star.'],
+['num',2,'Which movie is this song from?\n“Pyar Kiya To Darna Kya”',['Mughal-e-Azam','Pakeezah','Mother India','Anarkali'],'Madhubala dances to it in a hall of mirrors.'],
 
-['rid','Which movie is this line from?\n“Mogambo khush hua”',['Mr. India','Shahenshah','Karma','Tezaab'],'Amrish Puri played the villain Mogambo.'],
-['rid','Which villain asks, “Kitne aadmi the?”',['Gabbar Singh','Mogambo','Shakaal','Kancha Cheena'],'Amjad Khan played Gabbar in Sholay.'],
-['rid','Which movie is this line from?\n“Mere paas maa hai”',['Deewaar','Trishul','Agneepath','Karan Arjun'],'Shashi Kapoor says it to Amitabh Bachchan.'],
-['rid','Which movie is this line from?\n“How’s the josh?”',['Uri: The Surgical Strike','Border','Shershaah','Lakshya'],'Vicky Kaushal says it to his soldiers.'],
-['rid','Which movie is this line from?\n“Picture abhi baaki hai mere dost”',['Om Shanti Om','Happy New Year','Main Hoon Na','Luck By Chance'],'Shah Rukh Khan says it in the 2007 film.'],
-['rid','Which movie is this line from?\n“Pushpa, I hate tears”',['Amar Prem','Anand','Aradhana','Kati Patang'],'Rajesh Khanna says it to Sharmila Tagore.'],
-['rid','Which movie features the character Crime Master Gogo?',['Andaz Apna Apna','Hera Pheri','Golmaal','Welcome'],'Shakti Kapoor played him in this 1994 comedy.'],
-['rid','What is the name of Basanti’s horse in Sholay?',['Dhanno','Chetak','Badal','Rani'],'Dhanno pulls Basanti’s tonga.'],
-['rid','Who is Munna Bhai’s loyal sidekick?',['Circuit','Raju','Shorty','Chatur'],'Arshad Warsi plays Circuit.'],
-['rid','In 3 Idiots, what is Rancho’s real name?',['Phunsukh Wangdu','Chatur Ramalingam','Farhan Qureshi','Raju Rastogi'],'The other three names all belong to his classmates.'],
-['rid','Who directed Kuch Kuch Hota Hai and Kabhi Khushi Kabhie Gham?',['Karan Johar','Yash Chopra','Farah Khan','Sooraj Barjatya'],'Kuch Kuch Hota Hai was his first film as director.'],
-['rid','Which movie stars Amitabh Bachchan, Shah Rukh Khan and Hrithik Roshan as one family?',['Kabhi Khushi Kabhie Gham','Mohabbatein','Baghban','Hum Saath-Saath Hain'],'They play Yash, Rahul and Rohan Raichand.'],
-['rid','Which movie has the three housemates Raju, Shyam and Baburao?',['Hera Pheri','Golmaal','Dhamaal','Welcome'],'A wrong phone number leads the three of them into trouble.']
-].map(([p,q,o,w])=>({p,q,o,w}));
+['rid',1,'Which movie is this line from?\n“Mogambo khush hua”',['Mr. India','Shahenshah','Karma','Tezaab'],'Amrish Puri played the villain Mogambo.'],
+['rid',1,'Which villain asks, “Kitne aadmi the?”',['Gabbar Singh','Mogambo','Shakaal','Kancha Cheena'],'Amjad Khan played Gabbar in Sholay.'],
+['rid',1,'Which movie is this line from?\n“Mere paas maa hai”',['Deewaar','Trishul','Agneepath','Karan Arjun'],'Shashi Kapoor says it to Amitabh Bachchan.'],
+['rid',1,'Which movie is this line from?\n“How’s the josh?”',['Uri: The Surgical Strike','Border','Shershaah','Lakshya'],'Vicky Kaushal says it to his soldiers.'],
+['rid',1,'Which movie is this line from?\n“Picture abhi baaki hai mere dost”',['Om Shanti Om','Happy New Year','Main Hoon Na','Luck By Chance'],'Shah Rukh Khan says it in the 2007 film.'],
+['rid',2,'Which movie is this line from?\n“Pushpa, I hate tears”',['Amar Prem','Anand','Aradhana','Kati Patang'],'Rajesh Khanna says it to Sharmila Tagore.'],
+['rid',2,'Which movie features the character Crime Master Gogo?',['Andaz Apna Apna','Hera Pheri','Golmaal','Welcome'],'Shakti Kapoor played him in this 1994 comedy.'],
+['rid',1,'What is the name of Basanti’s horse in Sholay?',['Dhanno','Chetak','Badal','Rani'],'Dhanno pulls Basanti’s tonga.'],
+['rid',1,'Who is Munna Bhai’s loyal sidekick?',['Circuit','Raju','Shorty','Chatur'],'Arshad Warsi plays Circuit.'],
+['rid',1,'In 3 Idiots, what is Rancho’s real name?',['Phunsukh Wangdu','Chatur Ramalingam','Farhan Qureshi','Raju Rastogi'],'The other three names all belong to his classmates.'],
+['rid',1,'Who directed Kuch Kuch Hota Hai and Kabhi Khushi Kabhie Gham?',['Karan Johar','Yash Chopra','Farah Khan','Sooraj Barjatya'],'Kuch Kuch Hota Hai was his first film as director.'],
+['rid',1,'Which movie stars Amitabh Bachchan, Shah Rukh Khan and Hrithik Roshan as one family?',['Kabhi Khushi Kabhie Gham','Mohabbatein','Baghban','Hum Saath-Saath Hain'],'They play Yash, Rahul and Rohan Raichand.'],
+['rid',1,'Which movie has the three housemates Raju, Shyam and Baburao?',['Hera Pheri','Golmaal','Dhamaal','Welcome'],'A wrong phone number leads the three of them into trouble.'],
+
+['pat',1,'Guess the movie:\nA young bride seems possessed by a dancer named Manjulika.',['Bhool Bhulaiyaa','Stree','Raaz','Bhoot'],'Vidya Balan plays Avni in the 2007 film.'],
+['pat',1,'Guess the movie:\nThe men of Chanderi fear a ghost who calls them by name at night.',['Stree','Bhool Bhulaiyaa','Bhediya','Roohi'],'Rajkummar Rao and Shraddha Kapoor star.'],
+['pat',1,'Guess the movie:\nA boy befriends a blue alien called Jadoo.',['Koi… Mil Gaya','PK','Krrish','Ra.One'],'Hrithik Roshan plays Rohit.'],
+['pat',1,'Guess the movie:\nA talkative girl misses her train while helping a heartbroken stranger.',['Jab We Met','Tamasha','Chennai Express','Love Aaj Kal'],'Kareena Kapoor and Shahid Kapoor star.'],
+['pat',1,'Guess the movie:\nA Mumbai gangster enrols in medical college to please his father.',['Munna Bhai M.B.B.S.','Lage Raho Munna Bhai','Golmaal','Kambakkht Ishq'],'Sanjay Dutt plays Munna.'],
+['pat',1,'Guess the movie:\nA new bride leaves her husband because the house has no toilet.',['Toilet: Ek Prem Katha','Pad Man','Bala','Sui Dhaaga'],'Akshay Kumar and Bhumi Pednekar star.'],
+['pat',1,'Guess the movie:\nA man invents a machine that makes low-cost sanitary pads.',['Pad Man','Mission Mangal','Good Newwz','Super 30'],'It is inspired by Arunachalam Muruganantham.'],
+['pat',2,'Guess the movie:\nA carefree Delhi man becomes a sperm donor for a fertility doctor.',['Vicky Donor','Dream Girl','Badhaai Ho','Good Newwz'],'It was Ayushmann Khurrana’s first film.'],
+['pat',2,'Guess the movie:\nA grown man is embarrassed when his middle-aged mother gets pregnant.',['Badhaai Ho','Vicky Donor','Piku','Dream Girl'],'Neena Gupta plays the mother.'],
+['pat',2,'Guess the movie:\nA mismatched couple enters a race where husbands carry their wives.',['Dum Laga Ke Haisha','Band Baaja Baaraat','Bareilly Ki Barfi','Shubh Mangal Saavdhan'],'It was Bhumi Pednekar’s first film.'],
+['pat',2,'Guess the movie:\nTwo stories meet in Varanasi, one about a young man from a family that burns the dead.',['Masaan','Raanjhanaa','Mukkabaaz','Mohalla Assi'],'Vicky Kaushal plays Deepak.'],
+['pat',2,'Guess the movie:\nAn honest clerk tries to run a fair election in the jungles of Chhattisgarh.',['Newton','Article 15','Peepli Live','Court'],'Rajkummar Rao plays Newton Kumar.'],
+['pat',2,'Guess the movie:\nA tiffin goes to the wrong man, and a friendship starts through letters.',['The Lunchbox','Photograph','Piku','Life in a… Metro'],'Irrfan Khan and Nimrat Kaur star.'],
+['pat',2,'Guess the movie:\nA young police officer investigates a caste crime in rural Uttar Pradesh.',['Article 15','Mulk','Gangaajal','Talvar'],'Ayushmann Khurrana plays the officer.'],
+['pat',2,'Guess the movie:\nAn Indian spy marries into a Pakistani army family in 1971.',['Raazi','Naam Shabana','Baby','Madras Cafe'],'Alia Bhatt plays Sehmat.'],
+['pat',2,'Guess the movie:\nA gang of con artists stages fake CBI and income tax raids.',['Special 26','Baby','Oye Lucky! Lucky Oye!','Badmaash Company'],'It is inspired by a 1987 jewelry store heist.'],
+['pat',2,'Guess the movie:\nA small-town pair of con artists “sells” the Taj Mahal.',['Bunty Aur Babli','Special 26','Badmaash Company','Ladies vs Ricky Bahl'],'Abhishek Bachchan and Rani Mukerji star.'],
+['pat',2,'Guess the movie:\nA deaf and mute village boy dreams of bowling for India.',['Iqbal','Lagaan','Jannat','Dil Bole Hadippa!'],'Shreyas Talpade plays the lead.'],
+['pat',2,'Guess the movie:\nThree friends in Ahmedabad open a cricket academy before the 2002 riots.',['Kai Po Che!','Rock On!!','Rang De Basanti','Parzania'],'It is based on a novel by Chetan Bhagat.'],
+['pat',2,'Guess the movie:\nA teenager expelled from boarding school returns to his harsh father in Jamshedpur.',['Udaan','Tamasha','Wake Up Sid','Lootera'],'Vikramaditya Motwane directed it.'],
+['pat',2,'Guess the movie:\nA spoilt rich boy moves in with an aspiring writer from Kolkata.',['Wake Up Sid','Break Ke Baad','Ajab Prem Ki Ghazab Kahani','Jaane Tu… Ya Jaane Na'],'Ranbir Kapoor and Konkona Sen Sharma star.'],
+['pat',2,'Guess the movie:\nAn ordinary man phones the police commissioner and says he has planted bombs across Mumbai.',['A Wednesday!','Black Friday','Aamir','Mumbai Meri Jaan'],'Naseeruddin Shah and Anupam Kher star.'],
+['pat',2,'Guess the movie:\nA greedy family hunts for the gold of a forgotten god called Hastar.',['Tumbbad','Pari','Bulbbul','Ragini MMS'],'Sohum Shah plays Vinayak.'],
+['pat',2,'Guess the movie:\nA family tricks a land grabber by selling him land that is not theirs.',['Khosla Ka Ghosla','Do Dooni Chaar','Phas Gaye Re Obama','Hera Pheri'],'Anupam Kher and Boman Irani star.'],
+['pat',2,'Guess the movie:\nA botany professor pretends to be a driver to fool his brother-in-law.',['Chupke Chupke','Bawarchi','Gol Maal','Khubsoorat'],'Dharmendra plays the professor.'],
+['pat',2,'Guess the movie:\nA police officer investigates a film star’s strange car crash at Mumbai’s seafront.',['Talaash','Ugly','Raaz','Ittefaq'],'Aamir Khan plays Inspector Shekhawat.'],
+['pat',3,'Guess the movie:\nA man decides to believe only what he has seen with his own eyes.',['Ankhon Dekhi','Dhobi Ghat','Titli','Aligarh'],'Sanjay Mishra plays Bauji.'],
+['pat',3,'Guess the movie:\nA farmer pulls a rickshaw in Calcutta to save his small plot of land.',['Do Bigha Zamin','Naya Daur','Boot Polish','Jagte Raho'],'Balraj Sahni plays Shambhu.'],
+['pat',3,'Guess the movie:\nTwo photographers uncover corruption, and the chase ends in a stage Mahabharata.',['Jaane Bhi Do Yaaro','Katha','Chashme Buddoor','Party'],'Naseeruddin Shah and Ravi Baswani star.'],
+['pat',3,'Guess the movie:\nTwelve jurors argue in one room about a young man accused of murder.',['Ek Ruka Hua Faisla','Kanoon','Ittefaq','Court'],'It is a Hindi remake of 12 Angry Men.'],
+['pat',3,'Guess the movie:\nTwo pairs of twins cause chaos in a story based on The Comedy of Errors.',['Angoor','Chupke Chupke','Padosan','Gol Maal'],'Sanjeev Kumar and Deven Verma each play two roles.'],
+['pat',3,'Guess the movie:\nIt follows the police investigation of the 1993 Bombay bombings.',['Black Friday','A Wednesday!','Satya','Shootout at Lokhandwala'],'Anurag Kashyap directed it, with Kay Kay Menon as Rakesh Maria.'],
+['pat',3,'Guess the movie:\nSub-inspector Velankar takes on the local don Rama Shetty.',['Ardh Satya','Aakrosh','Drohkaal','Zanjeer'],'Om Puri plays the policeman.'],
+['pat',3,'Guess the movie:\nA jailer tries to reform six murderers on an open farm.',['Do Aankhen Barah Haath','Bandini','Jagriti','Kanoon'],'V. Shantaram directed it and played the jailer.'],
+['pat',3,'Guess the movie:\nA Muslim shoemaker’s family in Agra struggles after Partition.',['Garm Hava','Pinjar','Mammo','Train to Pakistan'],'Balraj Sahni plays Salim Mirza.'],
+['pat',3,'Guess the movie:\nA photographer, a monk and a stockbroker are linked by organ transplants.',['Ship of Theseus','Dhobi Ghat','The Lunchbox','Trapped'],'Anand Gandhi directed it.'],
+
+['ded',1,'Guess the star:\nHe plays the lion-hearted policeman Bajirao Singham.',['Ajay Devgn','Akshay Kumar','Ranveer Singh','John Abraham'],'Rohit Shetty directed the Singham films.'],
+['ded',1,'Guess the star:\nShe plays Rani in Queen.',['Kangana Ranaut','Vidya Balan','Taapsee Pannu','Parineeti Chopra'],'She won the National Award for Best Actress for it.'],
+['ded',1,'Guess the star:\nShe played Anarkali in Mughal-e-Azam.',['Madhubala','Nargis','Meena Kumari','Vyjayanthimala'],'Dilip Kumar played Prince Salim.'],
+['ded',1,'Guess the star:\nHe played Major Vihaan in Uri: The Surgical Strike.',['Vicky Kaushal','Sidharth Malhotra','Varun Dhawan','Arjun Kapoor'],'The role won him a National Award.'],
+['ded',1,'Guess the star:\nHe is the longtime host of Bigg Boss in Hindi.',['Salman Khan','Shah Rukh Khan','Akshay Kumar','Karan Johar'],'He has hosted most seasons since 2010.'],
+['ded',1,'Guess the star:\nShe played Paro in the 2002 film Devdas.',['Aishwarya Rai','Madhuri Dixit','Kareena Kapoor','Rani Mukerji'],'Shah Rukh Khan played Devdas.'],
+['ded',1,'Guess the star:\nShe played Silk in The Dirty Picture.',['Vidya Balan','Kangana Ranaut','Bipasha Basu','Sonakshi Sinha'],'She won the National Award for Best Actress.'],
+['ded',2,'Guess the star:\nShe played Naina in Kal Ho Naa Ho.',['Preity Zinta','Rani Mukerji','Kajol','Sushmita Sen'],'Shah Rukh Khan played Aman and Saif Ali Khan played Rohit.'],
+['ded',2,'Guess the star:\nShe played Chandramukhi in the 2002 film Devdas.',['Madhuri Dixit','Aishwarya Rai','Tabu','Raveena Tandon'],'She won a Filmfare Award for the role.'],
+['ded',2,'Guess the star:\nShe played Shashi, the heroine of English Vinglish.',['Sridevi','Juhi Chawla','Neena Gupta','Tabu'],'It was her comeback after about 15 years.'],
+['ded',2,'Guess the star:\nHis birth name is Rajiv Hari Om Bhatia.',['Akshay Kumar','Ajay Devgn','Sunny Deol','Govinda'],'He once worked in Bangkok before becoming an actor.'],
+['ded',2,'Guess the star:\nHis birth name was Yusuf Khan.',['Dilip Kumar','Dev Anand','Raj Kapoor','Guru Dutt'],'He was known as the Tragedy King.'],
+['ded',2,'Guess the star:\nHe played Kancha Cheena in the 2012 film Agneepath.',['Sanjay Dutt','Rishi Kapoor','Danny Denzongpa','Pankaj Kapur'],'Danny Denzongpa played the part in the 1990 film.'],
+['ded',2,'Guess the star:\nHe played the villain Rauf Lala in the 2012 film Agneepath.',['Rishi Kapoor','Sanjay Dutt','Om Puri','Anupam Kher'],'It was a rare villain role for him.'],
+['ded',2,'Guess the star:\nHe played Langda Tyagi in Omkara.',['Saif Ali Khan','Ajay Devgn','Vivek Oberoi','Irrfan Khan'],'The part is based on Shakespeare’s Iago.'],
+['ded',2,'Guess the star:\nHe played Saajan Fernandes in The Lunchbox.',['Irrfan Khan','Nawazuddin Siddiqui','Naseeruddin Shah','Manoj Bajpayee'],'Nawazuddin Siddiqui played his colleague Shaikh.'],
+['ded',2,'Guess the star:\nHe played Sardar Khan in Gangs of Wasseypur.',['Manoj Bajpayee','Nawazuddin Siddiqui','Pankaj Tripathi','Tigmanshu Dhulia'],'Sardar Khan is the father of Faizal Khan.'],
+['ded',2,'Guess the star:\nHe played Faizal Khan in Gangs of Wasseypur.',['Nawazuddin Siddiqui','Manoj Bajpayee','Rajkummar Rao','Pankaj Tripathi'],'He leads the second part of the film.'],
+['ded',2,'Guess the star:\nHe played the obsessed lover who stalks Kiran in Darr.',['Shah Rukh Khan','Sunny Deol','Aamir Khan','Anil Kapoor'],'Juhi Chawla played Kiran, and Sunny Deol played her fiancé.'],
+['ded',2,'Guess the star:\nShe played Mili in Rangeela.',['Urmila Matondkar','Manisha Koirala','Karisma Kapoor','Sonali Bendre'],'Aamir Khan and Jackie Shroff were her co-stars.'],
+['ded',2,'Guess the star:\nHe played Chatur, also called Silencer, in 3 Idiots.',['Omi Vaidya','Sharman Joshi','R. Madhavan','Javed Jaffrey'],'He is known for the speech scene.'],
+['ded',2,'Guess the star:\nHe played Aman, Anjali’s fiancé, in Kuch Kuch Hota Hai.',['Salman Khan','Saif Ali Khan','Chandrachur Singh','Akshaye Khanna'],'He won a Filmfare Award for the supporting role.'],
+['ded',2,'Guess the star:\nShe won Miss Universe in 1994.',['Sushmita Sen','Aishwarya Rai','Lara Dutta','Dia Mirza'],'Aishwarya Rai won Miss World the same year.'],
+['ded',2,'Guess the star:\nShe won Miss World in 2000.',['Priyanka Chopra','Lara Dutta','Diana Hayden','Yukta Mookhey'],'Lara Dutta won Miss Universe the same year.'],
+['ded',2,'Guess the star:\nShe made her debut opposite Hrithik Roshan in Kaho Naa… Pyaar Hai.',['Ameesha Patel','Esha Deol','Bipasha Basu','Kareena Kapoor'],'The film came out in January 2000.'],
+['ded',2,'Guess the star:\nHe played Milkha Singh in Bhaag Milkha Bhaag.',['Farhan Akhtar','Randeep Hooda','Shahid Kapoor','Abhay Deol'],'Rakeysh Omprakash Mehra directed the film.'],
+['ded',3,'Guess the star:\nHe played the gangster Bhiku Mhatre in Satya.',['Manoj Bajpayee','J.D. Chakravarthy','Saurabh Shukla','Makarand Deshpande'],'The 1998 film made him famous.'],
+['ded',3,'Guess the star:\nHe played the bald villain Shakaal in Shaan.',['Kulbhushan Kharbanda','Amrish Puri','Prem Chopra','Danny Denzongpa'],'Ramesh Sippy made Shaan after Sholay.'],
+['ded',3,'Guess the actor:\nHe played Gabbar’s henchman Sambha in Sholay.',['Mac Mohan','Viju Khote','Asrani','Jagdeep'],'Viju Khote played Kaalia.'],
+['ded',3,'Guess the star:\nShe was born Mahjabeen Bano.',['Meena Kumari','Madhubala','Nargis','Waheeda Rehman'],'She was called the Tragedy Queen.'],
+['ded',3,'Guess the star:\nHe was born Jatin Khanna.',['Rajesh Khanna','Vinod Khanna','Jeetendra','Sanjeev Kumar'],'He is often called Hindi cinema’s first superstar.'],
+['ded',3,'Guess the star:\nHe played nine roles in Naya Din Nai Raat.',['Sanjeev Kumar','Dilip Kumar','Kishore Kumar','Shammi Kapoor'],'Each role stands for one of the nine rasas.'],
+['ded',3,'Guess the star:\nShe played Gulabo in Pyaasa.',['Waheeda Rehman','Mala Sinha','Nutan','Geeta Bali'],'Mala Sinha played Meena in the same film.'],
+['ded',3,'Guess the star:\nHe won the first Filmfare Best Actor award, for Daag.',['Dilip Kumar','Raj Kapoor','Dev Anand','Ashok Kumar'],'The first Filmfare Awards were held in 1954.'],
+['ded',3,'Guess the star:\nShe played Phoolan Devi in Bandit Queen.',['Seema Biswas','Shabana Azmi','Smita Patil','Tabu'],'She won the National Award for Best Actress.'],
+['ded',3,'Guess the actor:\nHe played Mahatma Gandhi in Lage Raho Munna Bhai.',['Dilip Prabhavalkar','Naseeruddin Shah','Annu Kapoor','Boman Irani'],'He won a National Award for the role.'],
+
+['num',1,'Which movie is this song from?\n“Ghungroo”',['War','Bang Bang!','Fighter','Pathaan'],'Hrithik Roshan and Vaani Kapoor dance to it.'],
+['num',1,'Which movie is this song from?\n“London Thumakda”',['Queen','Namastey London','Cocktail','English Vinglish'],'It plays at Rani’s wedding celebrations.'],
+['num',1,'Which movie is this song from?\n“Mehndi Laga Ke Rakhna”',['Dilwale Dulhania Le Jayenge','Kuch Kuch Hota Hai','Pardes','Hum Aapke Hain Koun..!'],'Raj dances to it at Simran’s house in Punjab.'],
+['num',1,'Which movie is this song from?\n“Chikni Chameli”',['Agneepath','Dabangg 2','Tees Maar Khan','Boss'],'Katrina Kaif dances to it in the 2012 film.'],
+['num',1,'Which movie is this song from?\n“Kala Chashma”',['Baar Baar Dekho','Student of the Year','Befikre','Kapoor & Sons'],'Katrina Kaif and Sidharth Malhotra star.'],
+['num',1,'Which movie is this song from?\n“Senorita”',['Zindagi Na Milegi Dobara','Dil Chahta Hai','Bang Bang!','Dostana'],'The three lead actors sang on it themselves.'],
+['num',1,'Which movie is this song from?\n“Malhari”',['Bajirao Mastani','Padmaavat','Gunday','Tanhaji'],'Ranveer Singh dances to it as Bajirao.'],
+['num',2,'Which movie is this song from?\n“Kun Faya Kun”',['Rockstar','Delhi-6','Jodhaa Akbar','Raanjhanaa'],'It was filmed at Delhi’s Nizamuddin Dargah.'],
+['num',2,'Which movie is this song from?\n“Masakali”',['Delhi-6','Rockstar','Saawariya','Aisha'],'Sonam Kapoor dances with a pigeon.'],
+['num',2,'Which movie is this song from?\n“Iktara”',['Wake Up Sid','Rock On!!','Love Aaj Kal','Luck By Chance'],'Kavita Seth won a Filmfare Award for singing it.'],
+['num',2,'Which movie is this song from?\n“Pehla Nasha”',['Jo Jeeta Wohi Sikandar','Qayamat Se Qayamat Tak','Dil','Maine Pyar Kiya'],'Farah Khan choreographed it, partly in slow motion.'],
+['num',2,'Which movie is this song from?\n“Pee Loon”',['Once Upon a Time in Mumbaai','Murder','Jannat','Gangster'],'It features Emraan Hashmi and Prachi Desai.'],
+['num',2,'Which movie is this song from?\n“Tu Hi Meri Shab Hai”',['Gangster','Woh Lamhe','Zeher','Awarapan'],'K.K. sang it.'],
+['num',2,'Which movie is this song from?\n“Zara Zara”',['Rehnaa Hai Terre Dil Mein','Saathiya','Tum Bin','Dil Chahta Hai'],'R. Madhavan and Dia Mirza star.'],
+['num',2,'Which movie is this song from?\n“Chura Liya Hai Tumne”',['Yaadon Ki Baaraat','Hum Kisise Kum Naheen','Caravan','Teesri Manzil'],'Zeenat Aman sings it with a guitar.'],
+['num',2,'Which 1971 movie is this song from?\n“Dum Maro Dum”',['Hare Rama Hare Krishna','Caravan','Kati Patang','Johny Mera Naam'],'Asha Bhosle sang it for Zeenat Aman.'],
+['num',2,'Which movie is this song from?\n“Papa Kehte Hain”',['Qayamat Se Qayamat Tak','Maine Pyar Kiya','Dil','Jo Jeeta Wohi Sikandar'],'Udit Narayan sang it for Aamir Khan.'],
+['num',2,'Which movie is this song from?\n“Didi Tera Devar Deewana”',['Hum Aapke Hain Koun..!','Maine Pyar Kiya','Hum Saath-Saath Hain','Dil To Pagal Hai'],'Madhuri Dixit wears a famous purple sari in it.'],
+['num',2,'Which 1994 movie is this song from?\n“Tip Tip Barsa Paani”',['Mohra','Main Khiladi Tu Anari','Dilwale','Andaz Apna Apna'],'Raveena Tandon and Akshay Kumar star.'],
+['num',2,'Which movie is this song from?\n“Choli Ke Peeche”',['Khal Nayak','Beta','Saajan','Tezaab'],'Madhuri Dixit and Neena Gupta feature in it.'],
+['num',2,'Which movie is this song from?\n“Ek Ladki Ko Dekha”',['1942: A Love Story','Baazigar','Rangeela','Dil Se..'],'Kumar Sanu sang it for Anil Kapoor.'],
+['num',2,'Which movie is this song from?\n“Rang Barse”',['Silsila','Kabhi Kabhie','Lamhe','Sholay'],'Amitabh Bachchan sang this Holi favorite himself.'],
+['num',2,'Which movie is this song from?\n“Agar Tum Saath Ho”',['Tamasha','Rockstar','Ae Dil Hai Mushkil','Jab Harry Met Sejal'],'Alka Yagnik and Arijit Singh sang it.'],
+['num',2,'Which movie is this song from?\n“Kajra Re”',['Bunty Aur Babli','Umrao Jaan','Dhoom 2','Kabhi Alvida Naa Kehna'],'Aishwarya Rai dances with both Bachchans.'],
+['num',2,'Which movie is this song from?\n“Beedi”',['Omkara','Ishqiya','Kaminey','Maqbool'],'Bipasha Basu dances to it.'],
+['num',2,'Who composed the music for Lagaan, Rockstar and Taal?',['A.R. Rahman','Pritam','Anu Malik','Vishal–Shekhar'],'He also won two Oscars for Slumdog Millionaire.'],
+['num',3,'Which movie is this song from?\n“Lag Jaa Gale”',['Woh Kaun Thi?','Mera Saaya','Anpadh','Bees Saal Baad'],'Lata Mangeshkar sang it for Sadhana in 1964.'],
+['num',3,'Which movie is this song from?\n“Ajeeb Dastan Hai Yeh”',['Dil Apna Aur Preet Parai','Dil Ek Mandir','Chaudhvin Ka Chand','Aarti'],'Meena Kumari sings it on a boat.'],
+['num',3,'Which movie is this song from?\n“Yeh Duniya Agar Mil Bhi Jaye”',['Pyaasa','Kaagaz Ke Phool','Awaara','Phir Subah Hogi'],'Mohammed Rafi sang it, and Sahir Ludhianvi wrote it.'],
+['num',3,'Which movie is this song from?\n“Waqt Ne Kiya”',['Kaagaz Ke Phool','Pyaasa','Sahib Bibi Aur Ghulam','Baazi'],'Geeta Dutt sang it in Guru Dutt’s 1959 film.'],
+['num',3,'Which movie is this song from?\n“Mera Joota Hai Japani”',['Shree 420','Awaara','Anari','Barsaat'],'Mukesh sang it for Raj Kapoor.'],
+['num',3,'Which movie is this song from?\n“Abhi Na Jao Chhod Kar”',['Hum Dono','Guide','Tere Ghar Ke Samne','Kala Bazar'],'Dev Anand and Sadhana star in the 1961 film.'],
+['num',3,'Which movie is this song from?\n“Tere Bina Zindagi Se”',['Aandhi','Mausam','Ghar','Kinara'],'Suchitra Sen and Sanjeev Kumar star in Gulzar’s film.'],
+['num',3,'Which movie is this song from?\n“Main Pal Do Pal Ka Shayar”',['Kabhi Kabhie','Silsila','Trishul','Daag'],'Mukesh sang it for Amitabh Bachchan.'],
+['num',3,'Which movie is this song from?\n“Dil Cheez Kya Hai”',['Umrao Jaan','Pakeezah','Bazaar','Utsav'],'Asha Bhosle sang it for Rekha in the 1981 film.'],
+['num',3,'Who wrote the words of “Chaiyya Chaiyya”?',['Gulzar','Javed Akhtar','Anand Bakshi','Sameer'],'A.R. Rahman composed the music.'],
+
+['rid',1,'Which movie is this line from?\n“Rishtey mein toh hum tumhare baap lagte hain”',['Shahenshah','Don','Coolie','Agneepath'],'Amitabh Bachchan says it as the masked crime fighter.'],
+['rid',1,'Which movie is this line from?\n“Thappad se darr nahi lagta sahab”',['Dabangg','Singham','Rowdy Rathore','Wanted'],'Sonakshi Sinha says it to Salman Khan.'],
+['rid',1,'Which movie is this line from?\n“Aata majhi satakli”',['Singham','Dabangg','Gangaajal','Simmba'],'It is Marathi for “now I have lost my temper”.'],
+['rid',1,'Which movie is this line from?\n“Bade bade deshon mein”',['Dilwale Dulhania Le Jayenge','Pardes','Swades','Kabhi Khushi Kabhie Gham'],'Raj says that small things like this keep happening in big countries.'],
+['rid',1,'Who directed Devdas (2002), Bajirao Mastani and Padmaavat?',['Sanjay Leela Bhansali','Ashutosh Gowariker','Karan Johar','Rohit Shetty'],'He is known for grand sets and costumes.'],
+['rid',1,'Who directed 3 Idiots, PK and Sanju?',['Rajkumar Hirani','Rohit Shetty','Imtiaz Ali','Kabir Khan'],'He also made both Munna Bhai films.'],
+['rid',1,'What is the name of Shah Rukh Khan’s house in Mumbai?',['Mannat','Jalsa','Prateeksha','Galaxy'],'Jalsa and Prateeksha belong to the Bachchans.'],
+['rid',2,'Which movie is this line from?\n“Tareekh pe tareekh”',['Damini','Ghayal','Ghatak','Meri Jung'],'Sunny Deol says it as a lawyer in court.'],
+['rid',2,'Who directed Dilwale Dulhania Le Jayenge?',['Aditya Chopra','Yash Chopra','Karan Johar','Sooraj Barjatya'],'It was his first film. Karan Johar assisted him and acted in it.'],
+['rid',2,'Which of these was nominated for the Oscar for Best Foreign Language Film?',['Lagaan','Devdas','Rang De Basanti','Taare Zameen Par'],'India submitted all four, but only Lagaan was nominated.'],
+['rid',2,'Which Shakespeare play is Haider based on?',['Hamlet','Othello','Macbeth','King Lear'],'Vishal Bhardwaj set it in 1990s Kashmir.'],
+['rid',2,'Who directed Zindagi Na Milegi Dobara and Gully Boy?',['Zoya Akhtar','Farah Khan','Reema Kagti','Gauri Shinde'],'She is the sister of Farhan Akhtar.'],
+['rid',2,'Which movie is this line from?\n“Main apni favourite hoon”',['Jab We Met','Kabhi Khushi Kabhie Gham','Queen','Yeh Jawaani Hai Deewani'],'Geet says it about herself.'],
+['rid',2,'Which movie is this line from?\n“Utha le re baba”',['Hera Pheri','Welcome','Golmaal','Malamaal Weekly'],'Baburao begs God to take the others, not him.'],
+['rid',2,'Which movie is this line from?\n“Zindagi badi honi chahiye, lambi nahin”',['Anand','Safar','Amar Prem','Bawarchi'],'Rajesh Khanna plays a dying man full of joy.'],
+['rid',2,'Who says “Ja Simran, ja” at the end of Dilwale Dulhania Le Jayenge?',['Amrish Puri','Anupam Kher','Alok Nath','Kulbhushan Kharbanda'],'He plays Simran’s father, Baldev Singh.'],
+['rid',2,'Which movie is this line from?\n“Teja main hoon, mark idhar hai”',['Andaz Apna Apna','Duplicate','Judwaa','Hera Pheri'],'Paresh Rawal plays the twin brothers.'],
+['rid',2,'Which movie is this line from?\n“Ek chutki sindoor ki keemat”',['Om Shanti Om','Devdas','Pardes','Vivah'],'Shantipriya says it in a film within the film.'],
+['rid',2,'Which movie’s hero is Vijay Dinanath Chauhan?',['Agneepath','Deewaar','Zanjeer','Shakti'],'Amitabh Bachchan in 1990 and Hrithik Roshan in 2012 played him.'],
+['rid',2,'Which movie features the friends Bunny, Naina, Avi and Aditi?',['Yeh Jawaani Hai Deewani','Wake Up Sid','Cocktail','Jaane Tu… Ya Jaane Na'],'They become close on a trek to Manali.'],
+['rid',2,'In Drishyam, where does the family say it went on 2 October?',['Panaji','Pune','Mumbai','Hampi'],'They say they went for a satsang and ate pav bhaji.'],
+['rid',2,'What is the name of the village in Sholay?',['Ramgarh','Champaner','Rampur','Devgarh'],'Champaner is the village in Lagaan.'],
+['rid',2,'What is the name of the strict college in Mohabbatein?',['Gurukul','St. Teresa’s','St. Xavier’s','Imperial College'],'Amitabh Bachchan plays its principal, Narayan Shankar.'],
+['rid',2,'Which writing pair wrote Sholay, Deewaar and Zanjeer?',['Salim–Javed','Abbas–Mustan','Shankar–Jaikishan','Kalyanji–Anandji'],'They are Salim Khan and Javed Akhtar.'],
+['rid',2,'Which Mumbai cinema is famous for showing Dilwale Dulhania Le Jayenge for decades?',['Maratha Mandir','Regal','Eros','Gaiety Galaxy'],'It has shown the film since 1995.'],
+['rid',2,'What was the first film that Farhan Akhtar directed?',['Dil Chahta Hai','Lakshya','Don','Rock On!!'],'It came out in 2001.'],
+['rid',2,'In which movie does the hero use tattoos and photos because he forgets everything after 15 minutes?',['Ghajini','Karthik Calling Karthik','U Me Aur Hum','Black'],'Aamir Khan plays Sanjay Singhania.'],
+['rid',3,'Which was India’s first talking film?',['Alam Ara','Raja Harishchandra','Kisan Kanya','Achhut Kannya'],'It came out in 1931. Ardeshir Irani directed it.'],
+['rid',3,'Which 1913 film by Dadasaheb Phalke is known as India’s first full-length feature?',['Raja Harishchandra','Alam Ara','Lanka Dahan','Mohini Bhasmasur'],'It was silent.'],
+['rid',3,'Which Shakespeare play is Maqbool based on?',['Macbeth','Hamlet','Othello','Julius Caesar'],'Vishal Bhardwaj moved the story to the Mumbai underworld.'],
+['rid',3,'Which film won the first Filmfare Award for Best Film?',['Do Bigha Zamin','Baiju Bawra','Aan','Anarkali'],'Bimal Roy also won Best Director for it.'],
+['rid',3,'Mother India is a remake of which earlier film by the same director?',['Aurat','Roti','Andaz','Amar'],'Mehboob Khan made Aurat in 1940.'],
+['rid',3,'Who was the makers’ first choice to play Gabbar Singh in Sholay?',['Danny Denzongpa','Amrish Puri','Prem Chopra','Ranjeet'],'He was already committed to Dharmatma.'],
+['rid',3,'Who directed Jaane Bhi Do Yaaro?',['Kundan Shah','Sai Paranjpye','Saeed Akhtar Mirza','Ketan Mehta'],'He later made Kabhi Haan Kabhi Naa.'],
+['rid',3,'Which Hindi film shared the top prize at the first Cannes Film Festival in 1946?',['Neecha Nagar','Dharti Ke Lal','Awaara','Boot Polish'],'Chetan Anand directed it.'],
+['rid',3,'Who directed Pakeezah?',['Kamal Amrohi','K. Asif','Bimal Roy','Mehboob Khan'],'The film took well over a decade to finish.'],
+['rid',3,'Which 1937 film was India’s first color film made entirely at home?',['Kisan Kanya','Achhut Kannya','Jhansi Ki Rani','Aan'],'Ardeshir Irani, who made Alam Ara, produced it.'],
+['rid',3,'Who directed Mughal-e-Azam?',['K. Asif','Kamal Amrohi','Mehboob Khan','Sohrab Modi'],'It was in the making for more than a decade.']
+].map(([p,d,q,o,w])=>({p,d,q,o,w}));
 
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store=(s,k,v)=>{try{if(v===undefined)return JSON.parse(s.getItem(k));v===null?s.removeItem(k):s.setItem(k,JSON.stringify(v))}catch{return null}};
@@ -2547,7 +2699,7 @@ const use=(n,ms=15000)=>Promise.race([Promise.resolve(window.claude?.use?.(n)??n
 
 let pid=ses('pid');if(!pid)ses('pid',pid=rid());
 let screen='home',mode='',V=null,H=null,room=null,name=loc('name')||'',my=null,startAt=0,seen='',shown='',hostPeer='',lost=false,mute=!!loc('mute'),mine=[],db=null,uid='',dbState='load',edit=null;
-let opt={packs:['pat','ded','num','rid'],n:10,lim:30,play:true,...loc('opt')};
+let opt={packs:['pat','ded','num','rid'],n:10,lim:30,play:true,lev:'mix',...loc('opt')};if(![5,10,20,30,50,100].includes(opt.n))opt.n=10;
 
 // ---------- characters ----------
 const SH=['M50 6a44 44 0 1 1 0 88a44 44 0 1 1 0-88z','M28 8h44q20 0 20 20v44q0 20-20 20H28Q8 92 8 72V28Q8 8 28 8z','M50 6q9 0 14 9l30 60q6 17-12 17H18Q0 92 6 75l30-60q5-9 14-9z','M34 8h32q8 0 12 7l15 28q4 7 0 14L78 85q-4 7-12 7H34q-8 0-12-7L7 57q-4-7 0-14l15-28q4-7 12-7z','M8 92V48a42 42 0 0 1 84 0v44l-14-9-14 9-14-9-14 9-14-9z'];
@@ -2572,13 +2724,19 @@ const tune=a=>a.forEach((f,i)=>beep(f,i*.11,.2));
 
 // ---------- host engine (solo uses it without a room) ----------
 const pool=ps=>[...BANK,...mine.map(m=>({p:'my',q:m.q,o:m.o,w:m.w}))].filter(x=>ps.includes(x.p));
-const makeGame=()=>shuf(pool(opt.packs)).slice(0,opt.n).map(x=>{const o=shuf(x.o.map((t,i)=>[t,i]));return{q:x.q,o:o.map(t=>t[0]),c:o.findIndex(t=>t[1]===0),w:x.w}});
+const LEV={1:'Easy',2:'Medium',3:'Hard'};
+const ready=()=>pool(opt.packs).filter(x=>opt.lev==='mix'||(x.d||2)===+opt.lev);
+// 40% easy, 40% medium, 20% hard. Questions this device has not used lately come first.
+const pick=()=>{const seen=loc('seen')||{},all=shuf(ready()).sort((a,b)=>(seen[a.q]||0)-(seen[b.q]||0)),n=Math.min(opt.n,all.length);let out=all.slice(0,n);
+ if(opt.lev==='mix'){const e=Math.round(n*.4),h=Math.round(n*.2),want={1:e,2:n-e-h,3:h};out=[1,2,3].flatMap(d=>all.filter(x=>(x.d||2)===d).slice(0,want[d]));out=[...out,...all.filter(x=>!out.includes(x)).slice(0,n-out.length)]}
+ const t=Date.now();for(const x of out)seen[x.q]=t;loc('seen',seen);return shuf(out)};
+const makeGame=()=>pick().map(x=>{const o=shuf(x.o.map((t,i)=>[t,i]));return{d:x.d||0,q:x.q,o:o.map(t=>t[0]),c:o.findIndex(t=>t[1]===0),w:x.w}});
 const addMe=()=>{H.P[pid]={name:name||'You',score:0,gain:0,streak:0,on:true,a:null,log:[]}};
 const newH=(m,pin)=>{H={pin,gid:rid(),qs:makeGame(),i:0,ph:'lobby',P:{},lim:opt.lim,ban:[],at:Date.now()};mode=m;my=null;if(m==='solo'||opt.play)addMe()};
 const ranked=()=>Object.entries(H.P).sort((a,b)=>b[1].score-a[1].score);
 const pub=()=>{
  const x=H.qs[H.i],r=ranked(),v={ph:H.ph,i:H.i,n:H.qs.length,lim:H.lim,k:H.gid+H.i,np:r.length};
- if(H.ph!=='lobby'&&H.ph!=='end'){v.q=x.q;if(H.ph!=='ready')v.o=x.o}
+ if(H.ph!=='lobby'&&H.ph!=='end'){v.q=x.q;v.d=x.d;if(H.ph!=='ready')v.o=x.o}
  if(H.ph==='show'){v.c=x.c;v.w=x.w;v.cnt=x.o.map((_,j)=>r.filter(p=>p[1].a?.[0]===j).length)}
  if(H.ban.length)v.ban=H.ban.slice(-20);
  if(H.ph!=='lobby'){v.s={};let rk=0,ps=-1;r.forEach(([id,p],j)=>{if(p.score!==ps){rk=j+1;ps=p.score}v.s[id]=[p.score,p.gain,rk,p.streak]});v.top=r.slice(0,5).map(([id,p])=>[id,p.name,p.score])}
@@ -2592,7 +2750,7 @@ const record=(id,c,ms)=>{const p=H.P[id];if(!p||p.a||H.ph!=='q'||!Number.isInteg
 const reveal=()=>{if(H?.ph!=='q')return;const x=H.qs[H.i];for(const p of Object.values(H.P)){const ok=p.a&&p.a[0]===x.c;p.streak=ok?p.streak+1:0;
  p.gain=ok?Math.round(1000-500*p.a[1]/(H.lim*1000))+Math.min(300,(p.streak-1)*100):0;p.score+=p.gain;p.log?.push(p.a?p.a[0]:-1)}setPh('show')};
 const next=()=>{if(!H)return;if(H.ph==='lobby'){if(Object.keys(H.P).length)begin();return}if(H.ph==='q')return reveal();
- const last=H.i>=H.qs.length-1;if(H.ph==='show'&&mode==='host'&&!last)return setPh('board');if(H.ph==='show'||H.ph==='board'){if(last)setPh('end');else{H.i++;begin()}}};
+ const last=H.i>=H.qs.length-1;if(H.ph==='show'&&mode==='host'&&!last&&brd())return setPh('board');if(H.ph==='show'||H.ph==='board'){if(last)setPh('end');else{H.i++;begin()}}};
 const count=()=>{const e=$('cnt');if(e&&H){const on=Object.values(H.P).filter(p=>p.on);e.textContent=on.filter(p=>p.a).length+' of '+on.length+' answered'}};
 const ingest=peers=>{if(mode!=='host'||!H)return;const here=new Set();let ch=false;
  for(const p of peers){const d=p.presence;if(d?.r!=='p'||typeof d.pid!=='string'||!/^[a-z0-9]{6}$/.test(d.pid)||d.pid===pid||H.ban.includes(d.pid))continue;
@@ -2630,6 +2788,9 @@ const answer=i=>{if(V?.ph!=='q'||my?.k===V.k||!playing()||i>=V.o.length)return;c
  if(mode==='player')room.presence({a:[V.k,i,ms]}).catch(()=>{});render();if(H)record(pid,i,ms)};
 const go=s=>{screen=s;$('herr').textContent='';render()};
 const bar=t=>`<div class="top"><button data-do="quit">Leave</button><span>${t}</span><button data-do="mute" aria-pressed="${mute}">${mute?'Sound off':'Sound on'}</button></div>`;
+const pill=()=>LEV[V.d]?`<span class="lv l${V.d}">${LEV[V.d]}</span>`:'';
+const brd=()=>V.n<=10||(V.i+1)%5===0;
+const fin=()=>H&&V.n>10&&V.i<V.n-1?'<button class="link" data-do="finish">Finish now and show the results</button>':'';
 const tiles=()=>{const show=V.ph==='show',can=V.ph==='q'&&playing(),done=my?.k===V.k;
  return `<div class="ans${V.o.some(t=>String(t).length>10)||show?' long':''}">${V.o.map((t,i)=>{const c=[done&&my.c===i?'pick':'',show&&i!==V.c||(!show&&done&&my.c!==i)?'dim':''].join(' ');
  return can?`<button class="${c}" data-ans="${i}" ${done?'disabled':''}><b>${L[i]}</b><span>${esc(t)}</span></button>`:`<div class="${c}"><b>${L[i]}</b><span>${esc(t)}${show&&i===V.c?' (correct)':''}</span>${show&&mode!=='solo'?`<em>${+V.cnt[i]||0}</em>`:''}</div>`}).join('')}</div>`};
@@ -2640,9 +2801,10 @@ const board=l=>`<ol class="board">${l.map((r,j)=>`<li class="${r[0]===pid?'me':'
 const review=()=>{const lg=H?.P[pid]?.log;return lg?`<h2 style="font-size:26px">Every question</h2>`+H.qs.map((x,i)=>`<div class="item"><strong style="white-space:pre-line">${esc(x.q)}</strong><p>${lg[i]===x.c?'You got it: ':lg[i]>=0?'You said '+esc(x.o[lg[i]])+'. Correct answer: ':'No answer. Correct answer: '}<strong>${esc(x.o[x.c])}</strong></p><p class="note">${esc(x.w)}</p></div>`).join(''):''};
 
 const S={
- setup(){const solo=mode==='solo',n=pool(opt.packs).length;return bar(solo?'Solo':'New game')+`<div class="narrow"><h2 tabindex="-1">${solo?'Play solo':'Host a game'}</h2>
+ setup(){const solo=mode==='solo',n=ready().length;return bar(solo?'Solo':'New game')+`<div class="narrow"><h2 tabindex="-1">${solo?'Play solo':'Host a game'}</h2>
  <fieldset><legend>Question packs</legend><div class="chips">${Object.entries(PACKS).map(([k,t])=>{const c=pool([k]).length;return `<label><input type="checkbox" id="pk-${k}" data-pack="${k}" ${opt.packs.includes(k)&&c?'checked':''} ${c?'':'disabled'}><span>${t} (${c})</span></label>`}).join('')}</div></fieldset>
- <fieldset><legend>Questions</legend><div class="chips">${[5,10,15,20].map(x=>`<label><input type="radio" name="n" id="n-${x}" data-n="${x}" ${opt.n===x?'checked':''}><span>${x}</span></label>`).join('')}</div></fieldset>
+ <fieldset><legend>Difficulty</legend><div class="chips">${[['mix','Mixed'],['1','Easy'],['2','Medium'],['3','Hard']].map(([k,t])=>`<label><input type="radio" name="l" id="l-${k}" data-l="${k}" ${opt.lev===k?'checked':''}><span>${t}</span></label>`).join('')}</div><p class="note" style="margin-top:8px">Mixed is 40% easy, 40% medium and 20% hard.</p></fieldset>
+ <fieldset><legend>Questions</legend><div class="chips">${[5,10,20,30,50,100].map(x=>`<label><input type="radio" name="n" id="n-${x}" data-n="${x}" ${opt.n===x?'checked':''}><span>${x}</span></label>`).join('')}</div></fieldset>
  <fieldset><legend>Seconds to answer</legend><div class="chips">${[15,20,30,45,60].map(x=>`<label><input type="radio" name="t" id="t-${x}" data-t="${x}" ${opt.lim===x?'checked':''}><span>${x}</span></label>`).join('')}</div></fieldset>
  ${solo?'':`<div class="chips"><label><input type="checkbox" id="hplay" ${opt.play?'checked':''}><span>I am playing too</span></label></div><div ${opt.play?'':'hidden'}><label class="lab" for="nick">Your nickname</label><input id="nick" maxlength="14" value="${esc(name)}" autocomplete="off"></div>`}
  <p class="err" id="err" role="alert"></p>
@@ -2663,11 +2825,11 @@ const S={
    const ps=Object.entries(H.P);return bar(ps.length+' of '+MAX+' players')+`<div class="code"><p>Game PIN</p><b>${H.pin.slice(0,3)} ${H.pin.slice(3)}</b></div><p style="text-align:center">Players scan the code, open your link, or type the PIN on this site. No login needed.</p><div class="inv"><div class="qr">${qr()}</div><button data-do="invite">Share invite link</button><p class="err" id="err" role="status"></p></div>
    <div class="crew">${ps.map(([id,p])=>id===pid?`<div>${sprite(id,1)}${esc(p.name)}</div>`:`<button data-kick="${id}" aria-label="Remove ${esc(p.name)}">${sprite(id,1)}${esc(p.name)}</button>`).join('')||'<p>Waiting for the first player</p>'}</div>${ps.some(p=>p[0]!==pid)?'<p class="note" style="text-align:center">Tap a player to remove them.</p>':''}
    <button class="go" data-do="next" ${ps.length?'':'disabled'}>Start the game</button>`}
-  if(V.ph==='ready')return bar(head)+`<div class="q" style="min-height:50vh"><h2 tabindex="-1">${esc(V.q)}</h2></div><p style="text-align:center;font-weight:700">Read it. Answers in a moment.</p>`;
-  if(V.ph==='q')return bar(head)+`<div class="time" aria-hidden="true"><i id="tb"></i></div><div class="q"><h2 tabindex="-1">${esc(V.q)}</h2></div><div class="top"><span><span id="sec">${V.lim}</span> seconds left</span><span id="cnt"></span></div>${tiles()}${my?.k===V.k&&mode!=='solo'?'<p style="text-align:center;font-weight:700">Answer locked in</p>':''}${mode==='host'?'<button class="link" data-do="next">End this question now</button>':''}`;
-  if(V.ph==='show'){const got=my?.k===V.k,ok=got&&my.c===V.c;return bar(head)+(playing()?`<div class="res pop" role="status">${sprite(pid,ok?1:-1)}<div><strong>${ok?'Correct, +'+nice(s[1]):got?'Not this time':'Out of time'}</strong>${nice(s[0])} points${mode==='solo'||!s[0]?'':', '+nth(s[2])+' place'}${s[3]>1?', '+s[3]+' in a row':''}</div></div>`:'')+`<div class="q" style="min-height:0"><h2 tabindex="-1">${esc(V.q)}</h2></div>${tiles()}${V.w?`<p class="why">${esc(V.w)}</p>`:''}${nextBtn(V.i>=V.n-1?'See the final result':mode==='solo'?'Next question':'Show the leaderboard')}`}
-  if(V.ph==='board')return bar(head)+`<div class="narrow"><h2 tabindex="-1">Leaderboard</h2>${board(V.top||[])}${playing()&&s[2]>5?`<p style="text-align:center;font-weight:700">You are ${nth(s[2])} with ${nice(s[0])}</p>`:''}${nextBtn('Next question')}</div>`;
-  if(mode==='solo'){const g=H.P[pid].log.filter((a,i)=>a===H.qs[i].c).length;return bar('Finished')+`<div class="narrow"><div style="text-align:center;zoom:1.6" class="pop">${sprite(pid,g*2>=V.n?1:-1)}</div><div style="text-align:center"><h2 tabindex="-1">${g} of ${V.n} correct</h2><p>${nice(s[0])} points. ${H.best?'That is your best yet.':'Your best is '+nice(loc('best'))+'.'}</p></div><button class="go" data-do="again">Play again</button>${review()}</div>`}
+  if(V.ph==='ready')return bar(head)+`<div class="q" style="min-height:50vh">${pill()}<h2 tabindex="-1">${esc(V.q)}</h2></div><p style="text-align:center;font-weight:700">Read it. Answers in a moment.</p>`;
+  if(V.ph==='q')return bar(head)+`<div class="time" aria-hidden="true"><i id="tb"></i></div><div class="q">${pill()}<h2 tabindex="-1">${esc(V.q)}</h2></div><div class="top"><span><span id="sec">${V.lim}</span> seconds left</span><span id="cnt"></span></div>${tiles()}${my?.k===V.k&&mode!=='solo'?'<p style="text-align:center;font-weight:700">Answer locked in</p>':''}${mode==='host'?'<button class="link" data-do="next">End this question now</button>':''}`;
+  if(V.ph==='show'){const got=my?.k===V.k,ok=got&&my.c===V.c;return bar(head)+(playing()?`<div class="res pop" role="status">${sprite(pid,ok?1:-1)}<div><strong>${ok?'Correct, +'+nice(s[1]):got?'Not this time':'Out of time'}</strong>${nice(s[0])} points${mode==='solo'||!s[0]?'':', '+nth(s[2])+' place'}${s[3]>1?', '+s[3]+' in a row':''}</div></div>`:'')+`<div class="q" style="min-height:0">${pill()}<h2 tabindex="-1">${esc(V.q)}</h2></div>${tiles()}${V.w?`<p class="why">${esc(V.w)}</p>`:''}${nextBtn(V.i>=V.n-1?'See the final result':mode==='solo'||!brd()?'Next question':'Show the leaderboard')}${fin()}`}
+  if(V.ph==='board')return bar(head)+`<div class="narrow"><h2 tabindex="-1">Leaderboard</h2>${board(V.top||[])}${playing()&&s[2]>5?`<p style="text-align:center;font-weight:700">You are ${nth(s[2])} with ${nice(s[0])}</p>`:''}${nextBtn('Next question')}${fin()}</div>`;
+  if(mode==='solo'){const g=H.P[pid].log.filter((a,i)=>a===H.qs[i].c).length;return bar('Finished')+`<div class="narrow"><div style="text-align:center;zoom:1.6" class="pop">${sprite(pid,g*2>=V.n?1:-1)}</div><div style="text-align:center"><h2 tabindex="-1">${g} of ${V.n} correct</h2><p>${nice(s[0])} points. ${H.best?'That is your best yet.':'Your best is '+nice(loc('best'+H.qs.length))+'.'}</p></div><button class="go" data-do="again">Play again</button>${review()}</div>`}
   const t=V.top||[];return bar('Final result')+`<h2 tabindex="-1" style="text-align:center">${esc(t[0]?.[1]||'Nobody')} wins</h2><div class="pod">${[1,0,2].map(j=>t[j]?`<div class="pop">${sprite(t[j][0],1)}<p>${esc(t[j][1])}</p><div style="height:${[150,110,80][j]}px">${nth(j+1)}<br>${nice(t[j][2])}</div></div>`:'<span></span>').join('')}</div><div class="narrow">${t.length>3?board(t.slice(3)):''}${playing()?`<p style="text-align:center;font-weight:700">You finished ${nth(s[2])} with ${nice(s[0])} points</p>`:''}${H?'<button class="go" data-do="rematch">Play again with this group</button>':'<p class="note" style="text-align:center">Stay here if the host wants another round.</p>'}${review()}</div>`}
 };
 const mineList=()=>dbState==='load'?'<p>Loading your questions…</p>':mine.length?`<h2 style="font-size:26px">${mine.length} saved</h2>`+mine.map(m=>`<div class="item"><strong>${esc(m.q)}</strong><p class="note">Correct answer: ${esc(m.o[0])}</p><div class="row"><button class="link" data-edit="${esc(m.id)}">Edit</button><button class="link" data-del="${esc(m.id)}">Delete</button></div></div>`).join(''):'<p>Nothing here yet. Questions you add appear in the “My questions” pack.</p>';
@@ -2696,12 +2858,12 @@ const draft=()=>{if(screen==='write'&&$('fq'))ses('draft',edit={id:edit?.id,q:$(
 // ---------- actions ----------
 const busy=async(b,t,f)=>{const o=b?.textContent;if(b){b.disabled=true;b.textContent=t}try{await f()}catch(e){if(b?.isConnected){b.disabled=false;b.textContent=o}const m=e?.message||'Something went wrong. Try again.';($('err')||$('herr')).textContent=m}};
 const nick=()=>{name=$('nick').value.trim().slice(0,14);if(!name){$('err').textContent='Type a nickname first.';return false}loc('name',name);return true};
-const startSolo=()=>{if(!pool(opt.packs).length)return;newH('solo','');screen='game';begin()};
-const D={quit,async invite(){const url=inviteUrl(),say=m=>{if($('err'))$('err').textContent=m};if(navigator.share)try{return await navigator.share({title:'Filmi Quiz',text:'Join my Bollywood quiz. PIN '+H.pin,url})}catch(e){if(e.name==='AbortError')return}
+const startSolo=()=>{if(!ready().length)return;newH('solo','');screen='game';begin()};
+const D={quit,finish(){if(H?.ph==='show'||H?.ph==='board'){H.qs.length=H.i+1;setPh('end')}},async invite(){const url=inviteUrl(),say=m=>{if($('err'))$('err').textContent=m};if(navigator.share)try{return await navigator.share({title:'Filmi Quiz',text:'Join my Bollywood quiz. PIN '+H.pin,url})}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(url);say('Link copied.')}catch{say(url)}},mute(){mute=!mute;loc('mute',mute);render()},
  next(){next();if(H?.ph==='end'&&mode==='solo'){}},
  solo:startSolo,again:startSolo,cancel(){edit=null;ses('draft',null);render()},
- host(b){if(!pool(opt.packs).length)return;if(opt.play&&!nick())return;busy(b,'Opening…',()=>hostLive())},
+ host(b){if(!ready().length)return;if(opt.play&&!nick())return;busy(b,'Opening…',()=>hostLive())},
  rematch(){const P=H.P,ban=H.ban,pin=H.pin;newH('host',pin);for(const[id,p]of Object.entries(P))if(p.on)H.P[id]={name:p.name,score:0,gain:0,streak:0,on:true,a:null,...(id===pid?{log:[]}:{})};H.ban=ban;pub();ingest(room.peers())}};
 $('hostb').onclick=()=>{mode='host';go('setup')};$('solob').onclick=()=>{mode='solo';go('setup')};$('writeb').onclick=()=>{edit=ses('draft');go('write')};
 $('joinf').onsubmit=e=>{e.preventDefault();const p=$('pin').value.replace(/\D/g,'');if(p.length!==6)return $('herr').textContent='A game PIN has six digits.';S.pin=p;go('nick')};
@@ -2712,10 +2874,10 @@ $('app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.del){if(b.textContent!=='Tap again to delete')return b.textContent='Tap again to delete';const id=d.del;b.disabled=true;Promise.resolve(db&&dbState==='on'?db.doc('data/users/'+uid+'/'+id).delete():0).then(()=>{mine=mine.filter(m=>m.id!==id);gotMine()}).catch(()=>{b.disabled=false;b.textContent='Could not delete. Try again'})}});
 $('app').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='qf')saveQ();else if(nick())busy($('nickgo'),'Joining…',()=>joinLive(S.pin))});
 $('app').addEventListener('input',()=>{if(screen==='setup'&&$('nick'))name=$('nick').value;draft()});
-$('app').addEventListener('change',e=>{if(screen!=='setup')return;const t=e.target,d=t.dataset,id=t.id;if(d.pack)opt.packs=t.checked?[...new Set([...opt.packs,d.pack])]:opt.packs.filter(p=>p!==d.pack);else if(d.n)opt.n=+d.n;else if(d.t)opt.lim=+d.t;else if(id==='hplay')opt.play=t.checked;else return;loc('opt',opt);render();$(id)?.focus()});
+$('app').addEventListener('change',e=>{if(screen!=='setup')return;const t=e.target,d=t.dataset,id=t.id;if(d.pack)opt.packs=t.checked?[...new Set([...opt.packs,d.pack])]:opt.packs.filter(p=>p!==d.pack);else if(d.l)opt.lev=d.l;else if(d.n)opt.n=+d.n;else if(d.t)opt.lim=+d.t;else if(id==='hplay')opt.play=t.checked;else return;loc('opt',opt);render();$(id)?.focus()});
 addEventListener('keydown',e=>{if(screen!=='game'||e.ctrlKey||e.metaKey||e.altKey)return;const i='1234'.indexOf(e.key),j='abcd'.indexOf(e.key.toLowerCase());if(e.key.length===1&&(i>=0||j>=0))answer(i>=0?i:j);else if(e.key==='Enter'&&!e.repeat&&H&&V?.ph!=='q'&&e.target.tagName!=='BUTTON'&&$('app').querySelector('[data-do=next]'))next()});
 // personal best, checked once when a solo game ends
-S.game=(g=>function(){if(mode==='solo'&&V?.ph==='end'&&H.best===undefined){const s=H.P[pid].score,b=loc('best')||0;H.best=s>b;if(s>b)loc('best',s)}return g.call(S)})(S.game);
+S.game=(g=>function(){if(mode==='solo'&&V?.ph==='end'&&H.best===undefined){const s=H.P[pid].score,b=loc('best'+H.qs.length)||0;H.best=s>b;if(s>b)loc('best'+H.qs.length,s)}return g.call(S)})(S.game);
 
 const fromLink=()=>{const m=/^#(\d{6})$/.exec(location.hash);if(!m||mode==='host'||mode==='player')return;history.replaceState(null,'',location.pathname+location.search);mode='';S.pin=m[1];go('nick')};addEventListener('hashchange',fromLink);
 // ---------- come back after a reload ----------
