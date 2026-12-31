@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ergo Bollywood quiz</title>
+<title>Filmi Quiz</title>
+<meta name="theme-color" content="#b8145f">
 <meta name="description" content="A live Bollywood quiz. Host a game, share the PIN, and everyone answers on their own phone. No login.">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;700;800&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--sun:#ffcb2e;--deep:#f5b400;--ink:#1c1a2b;--card:#fffdf6;--red:#d9321f;--a:#ff9ccb;--b:#8fd0ff;--c:#c9ec6a;--d:#ffa566}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -36,18 +37,25 @@ main{min-height:100%;max-width:1080px;margin:auto;padding:20px max(16px,4vw) 36p
 @media(min-width:760px){#home{grid-template-columns:1.1fr 1fr;gap:48px;min-height:calc(100vh - 90px)}#home svg{max-height:74vh}}
 </style>
 <section id="home">
-<svg viewBox="0 0 400 330" role="img" aria-label="Three cartoon characters stacked like the therefore sign">
-<defs><clipPath id="k1"><circle cx="200" cy="86" r="78"/></clipPath><clipPath id="k2"><rect x="24" y="170" width="150" height="146" rx="40"/></clipPath><clipPath id="k3"><path d="M301 168q14 0 22 14l66 110q10 24-16 26H229q-26-2-16-26l66-110q8-14 22-14z"/></clipPath></defs>
-<ellipse cx="200" cy="318" rx="196" ry="11" fill="#f5b400"/>
-<g clip-path="url(#k2)"><path fill="#8fd0ff" d="M0 150h200v180H0z"/><path fill="#5fb2ee" d="M140 150q8 130-130 136v50h200V150z"/><path fill="#c4e7ff" d="M24 200q4-28 40-30v8q-28 4-32 30z"/></g>
-<g clip-path="url(#k3)"><path fill="#ff9ccb" d="M190 150h220v180H190z"/><path fill="#f272ae" d="M320 160q20 120-120 138v40h220V160z"/></g>
-<g clip-path="url(#k1)"><path fill="#ff7a45" d="M110 0h180v180H110z"/><path fill="#e2582a" d="M250 0q20 130-140 134v50h190V0z"/><path fill="#ffb08c" d="M140 70q8-42 48-50v9q-32 8-39 42z"/></g>
-<g fill="#fffdf6"><circle cx="174" cy="78" r="21"/><circle cx="226" cy="78" r="21"/><circle cx="78" cy="232" r="19"/><circle cx="124" cy="232" r="19"/><circle cx="301" cy="238" r="27"/></g>
-<g fill="#1c1a2b"><circle cx="178" cy="86" r="10"/><circle cx="222" cy="86" r="10"/><circle cx="85" cy="226" r="9"/><circle cx="131" cy="226" r="9"/><circle cx="293" cy="231" r="13"/></g>
-<g fill="none" stroke="#1c1a2b" stroke-width="7" stroke-linecap="round"><path d="M176 118q24 20 48 0M84 272h32M284 286q18 14 36 0M66 204l20-6M116 198l22 4"/></g>
+<svg viewBox="0 0 400 300" role="img" aria-label="A stage with a heroine, a hero in dark glasses and a villain with an eye patch">
+<defs><clipPath id="st"><rect width="400" height="300" rx="26"/></clipPath><clipPath id="k1"><circle cx="200" cy="164" r="56"/></clipPath><clipPath id="k2"><rect x="74" y="166" width="88" height="92" rx="24"/></clipPath><clipPath id="k3"><path d="M286 152q9 0 14 9l42 82q6 15-10 17h-92q-16-2-10-17l42-82q5-9 14-9z"/></clipPath></defs>
+<g clip-path="url(#st)"><path fill="#3a0628" d="M0 0h400v300H0z"/>
+<path fill="#ffe9a8" opacity=".2" d="M110 0h36l110 262H70zM254 0h36l40 262H144z"/><path fill="#ffe9a8" opacity=".22" d="M184 0h32l70 262H114z"/>
+<path fill="#b3541e" d="M0 250h400v50H0z"/><path fill="#d9772b" d="M0 250h400v9H0z"/><ellipse cx="200" cy="262" rx="150" ry="13" fill="#ffd36b" opacity=".6"/>
+<g fill="none" stroke-width="13" stroke-linecap="round"><path stroke="#ff8a4c" d="M152 176q-34-22-26-66M248 176q34-22 26-66"/><path stroke="#25b8ad" d="M82 212q-26-10-22-42"/><path stroke="#9b6cf0" d="M326 224q24-6 20-32"/></g>
+<g fill="#ff8a4c"><circle cx="126" cy="106" r="10"/><circle cx="274" cy="106" r="10"/></g><g fill="none" stroke="#ffd23f" stroke-width="5"><path d="M118 124h17M265 124h17"/></g>
+<g clip-path="url(#k2)"><path fill="#25b8ad" d="M70 160h100v100H70z"/><path fill="#138d85" d="M140 160q4 80-70 84v20h100V160z"/><path fill="#e8263f" d="M70 236h100v13H70z"/></g><path fill="#e8263f" d="M96 244l-9 26 14-5 8 9 3-28z"/>
+<g clip-path="url(#k3)"><path fill="#9b6cf0" d="M220 140h140v130H220z"/><path fill="#7443cf" d="M306 150q8 76-80 90v24h130V150z"/></g>
+<g clip-path="url(#k1)"><path fill="#ff8a4c" d="M140 100h120v130H140z"/><path fill="#e8622a" d="M236 100q14 92-100 98v40h130V100z"/><path fill="#e0136e" d="M140 196q60 26 120-8v40H140z"/><path fill="#ffd23f" d="M140 192q60 26 120-8v7q-60 34-120 8z"/><path fill="#1c1a2b" d="M144 142q14-44 56-46 42 2 56 46-28-28-56-30-28 2-56 30z"/></g>
+<g fill="#fffdf6"><circle cx="181" cy="158" r="14"/><circle cx="219" cy="158" r="14"/><circle cx="270" cy="218" r="12"/></g><g fill="#1c1a2b"><circle cx="184" cy="160" r="7"/><circle cx="216" cy="160" r="7"/><circle cx="267" cy="220" r="6"/><circle cx="303" cy="217" r="13"/><path d="M84 188h30v12q-2 11-15 11t-15-11zM121 188h30v12q-2 11-15 11t-15-11z"/></g>
+<g fill="none" stroke="#1c1a2b" stroke-linecap="round" stroke-width="4"><path d="M110 191h15M168 148l-7-5M232 148l7-5M184 182q16 14 32 0M106 226q12 8 24 0M247 206l80 14M258 203l20 6"/></g>
+<path fill="#1c1a2b" d="M118 221q-8-9-22-2 8 1 10 4 6 4 12-1 6 5 12 1 2-3 10-4-14-7-22 2zM286 236q-10-9-20 0-8 6-13-5 0 18 17 14 9-1 16-6 7 5 16 6 17 4 17-14-5 11-13 5-10-9-20 0z"/>
+<circle cx="200" cy="135" r="5" fill="#e8263f"/><path fill="none" stroke="#ffd23f" stroke-width="3" d="M200 108v13"/><circle cx="200" cy="123" r="4" fill="#ffd23f"/><g fill="#ffd23f"><path d="M144 172l-9 17h18zM256 172l-9 17h18z"/></g>
+<path fill="#d3142f" d="M0 0h74Q66 110 26 176q24 50 22 86H0zM400 0h-74q8 110 48 176-24 50-22 86h48z"/><path fill="#9c0a22" d="M20 0h14Q34 100 10 172L0 176v-30Q18 90 20 0zM52 0h12Q58 100 24 168l-8 2Q48 100 52 0zM380 0h-14q0 100 24 172l10 4v-30Q382 90 380 0zM348 0h-12q6 100 40 168l8 2Q352 100 348 0z"/><path fill="#ffd23f" d="M8 170q14 10 26 4l-4 10q-12 4-22-4zM392 170q-14 10-26 4l4 10q12 4 22-4z"/>
+<path fill="#e8263f" d="M0 0h400v22q-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0z"/><path fill="none" stroke="#ffd23f" stroke-width="5" d="M0 22q25 34 50 0 25 34 50 0 25 34 50 0 25 34 50 0 25 34 50 0 25 34 50 0 25 34 50 0 25 34 50 0"/></g>
 </svg>
 <div class="col">
-<h1>Ergo</h1>
+<h1>Filmi Quiz</h1>
 <p>A live Bollywood quiz. Guess the movie, the star and the song. One person hosts, everyone answers on their own phone, and quick correct answers score the most.</p>
 <form class="pin" id="joinf"><input id="pin" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="Game PIN" aria-label="Game PIN"><button class="go">Join</button></form>
 <p class="err" id="herr" role="alert"></p>
@@ -82,6 +90,29 @@ fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:700;padding:0;margi
 .opt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}.opt input[type=radio]{width:26px;min-height:26px;height:26px;margin:auto;accent-color:var(--ink)}
 .inv{display:grid;gap:12px;justify-items:center}.qr{background:#fff;border-radius:16px;padding:10px;width:170px;height:170px}.qr svg{width:100%;height:100%;display:block}
 @keyframes pop{from{transform:scale(.6)}60%{transform:scale(1.08)}to{transform:none}}.pop{animation:pop .35s}
+</style>
+<style>
+/* Bollywood theme */
+:root{color-scheme:dark;--sun:#7d0b45;--deep:#4a0529;--ink:#24101f;--card:#fff6df;--red:#c4182f;--gold:#ffc62e;--cream:#fff3d6;--a:#ffc23d;--b:#4fd3c6;--c:#ff93b5;--d:#c9e265}
+html{background:#5b0733}
+body{color:var(--cream);background:radial-gradient(120% 560px at 50% 0,#b8145f,#7d0b45 60%,#5b0733) no-repeat #5b0733;font-family:"Baloo 2",system-ui,sans-serif;font-size:18px;line-height:1.4}
+main{padding-top:52px;position:relative}
+main::before{content:"";position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='44'%3E%3Cpath d='M12 8q-7 14 0 28 7-14 0-28zM60 8q-7 14 0 28 7-14 0-28z' fill='%2342a04a'/%3E%3Cg fill='%23ff8a1f'%3E%3Ccircle cx='0' cy='8' r='8'/%3E%3Ccircle cx='24' cy='8' r='8'/%3E%3Ccircle cx='48' cy='8' r='8'/%3E%3Ccircle cx='72' cy='8' r='8'/%3E%3Ccircle cx='36' cy='20' r='7'/%3E%3Ccircle cx='36' cy='33' r='6'/%3E%3C/g%3E%3Cg fill='%23ffc62e'%3E%3Ccircle cx='12' cy='7' r='7'/%3E%3Ccircle cx='36' cy='7' r='7'/%3E%3Ccircle cx='60' cy='7' r='7'/%3E%3Ccircle cx='0' cy='8' r='4'/%3E%3Ccircle cx='72' cy='8' r='4'/%3E%3Ccircle cx='24' cy='8' r='4'/%3E%3Ccircle cx='48' cy='8' r='4'/%3E%3Ccircle cx='36' cy='20' r='3.5'/%3E%3Ccircle cx='36' cy='33' r='3'/%3E%3C/g%3E%3C/svg%3E") center top/72px 44px repeat-x}
+h1,h2,.code b,.res strong{font-family:"Yatra One","Baloo 2",serif;font-weight:400;letter-spacing:0}
+#home h1{color:var(--gold);font-size:clamp(50px,14.5vw,96px);line-height:1;text-shadow:0 4px 0 #c4182f,0 8px 0 #0004}
+button{color:var(--ink);box-shadow:0 4px 0 #0005}button.go{background:var(--gold);color:var(--ink)}button.link{color:var(--cream)}.item button.link{color:var(--red)}
+input,textarea,select{color:var(--ink);border-color:var(--gold);color-scheme:light}
+:focus-visible,.chips input:focus-visible+span{outline-color:var(--cream)}
+.err,.why,.item,.board li,.code{color:var(--ink)}.err{color:var(--red)}
+.chips span{background:#0003;box-shadow:inset 0 0 0 2px #fff3}.chips input:checked+span{background:var(--gold);color:var(--ink);box-shadow:none}
+.crew button{color:var(--cream)}
+.code{border-radius:18px;-webkit-mask:radial-gradient(circle 15px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 15px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}.code b{color:var(--red)}
+.q{color:var(--ink);border:10px dotted var(--gold);background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(#a3102b,#a3102b) border-box;border-radius:24px}
+.q h2{font-family:"Baloo 2",sans-serif;font-weight:700!important}
+.time i{background:var(--gold)}
+.ans>*{color:var(--ink)}.ans b,.ans em{color:var(--ink)}.ans b{color:#fff}.ans .pick{outline-color:var(--cream)}.ans>.dim{opacity:1;background:#cba6b8}
+.res{background:#08716a}.board li.me{outline-color:var(--gold)}
+.pod div>div{background:var(--gold);color:var(--ink)}
 </style>
 <section id="app" hidden></section>
 </main>
@@ -2520,12 +2551,19 @@ let opt={packs:['pat','ded','num','rid'],n:10,lim:30,play:true,...loc('opt')};
 
 // ---------- characters ----------
 const SH=['M50 6a44 44 0 1 1 0 88a44 44 0 1 1 0-88z','M28 8h44q20 0 20 20v44q0 20-20 20H28Q8 92 8 72V28Q8 8 28 8z','M50 6q9 0 14 9l30 60q6 17-12 17H18Q0 92 6 75l30-60q5-9 14-9z','M34 8h32q8 0 12 7l15 28q4 7 0 14L78 85q-4 7-12 7H34q-8 0-12-7L7 57q-4-7 0-14l15-28q4-7 12-7z','M8 92V48a42 42 0 0 1 84 0v44l-14-9-14 9-14-9-14 9-14-9z'];
-const CO=[['#ff7a45','#e2582a'],['#8fd0ff','#5fb2ee'],['#ff9ccb','#f272ae'],['#b7e04a','#93bf22'],['#c3a6ff','#9f7cf0'],['#fff4d6','#ecd9a3']];
+const CO=[['#ff7a45','#e2582a'],['#8fd0ff','#5fb2ee'],['#ff9ccb','#f272ae'],['#b7e04a','#93bf22'],['#c3a6ff','#9f7cf0'],['#f25a72','#cf3450']];
+const ACC=[
+ y=>`<path d="M22 ${y-9}h25v10q-2 10-12 10t-13-10zM53 ${y-9}h25v10q-3 10-13 10t-12-10z" fill="#24101f"/><path d="M45 ${y-6}h10" stroke="#24101f" stroke-width="4"/><path d="M27 ${y-4}h9M58 ${y-4}h9" stroke="#fff" stroke-width="3" opacity=".6"/>`,
+ y=>`<path d="M50 ${y+15}q-9-9-24-1 9 1 11 4 7 4 13-1 6 5 13 1 2-3 11-4-15-8-24 1z" fill="#24101f"/>`,
+ y=>`<circle cx="50" cy="${y-16}" r="4.5" fill="#e8263f"/><path d="M14 ${y+12}l-6 13h12zM86 ${y+12}l-6 13h12z" fill="#ffd23f" stroke="#b8860b"/>`,
+ ()=>`<path d="M20 26Q22 2 50 2t30 24q-30-12-60 0z" fill="#e8263f"/><path d="M26 22Q46 4 74 12" stroke="#ffd23f" stroke-width="4" fill="none"/><circle cx="50" cy="14" r="5" fill="#ffd23f"/>`,
+ y=>`<circle cx="64" cy="${y}" r="12" fill="#24101f"/><path d="M16 ${y-16}L84 ${y+6}" stroke="#24101f" stroke-width="3"/>`,
+ y=>`<g fill="#ff9d1f">${[16,28,40,52,64,76,86].map((x,i)=>`<circle cx="${x}" cy="${84+[-6,0,4,5,4,0,-6][i]}" r="6.5"/>`).join('')}</g><circle cx="50" cy="${y-16}" r="3.5" fill="#e8263f"/>`];
 let uidn=0;
 const sprite=(seed,mood=0)=>{let h=7;for(const c of String(seed))h=(h*31+c.charCodeAt(0))>>>0;
- const s=SH[h%5],[a,b]=CO[(h>>>4)%6],id='s'+(++uidn),y=h%5===2?58:46,one=(h>>>9)%4===0,dx=((h>>>12)%3-1)*3,
+ const s=SH[h%5],[a,b]=CO[(h>>>4)%6],id='s'+(++uidn),y=h%5===2?58:46,one=false,ac=(h>>>15)%6,dx=((h>>>12)%3-1)*3,
  e=one?[50]:[36,64],r=one?15:11;
- return `<svg class="sp" viewBox="0 0 100 100" aria-hidden="true"><clipPath id="${id}"><path d="${s}"/></clipPath><g clip-path="url(#${id})"><path fill="${a}" d="M0 0h100v100H0z"/><path fill="${b}" d="M80 0q8 74-80 78v22h100V0z"/></g>${e.map(x=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fffdf6"/><circle cx="${x+dx}" cy="${y+2}" r="${r*.5}" fill="#1c1a2b"/>`).join('')}<path d="${mood<0?`M38 ${y+30}q12-10 24 0`:mood>0?`M36 ${y+20}q14 18 28 0z`:`M40 ${y+22}q10 8 20 0`}" fill="${mood>0?'#1c1a2b':'none'}" stroke="#1c1a2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
+ return `<svg class="sp" viewBox="0 0 100 100" aria-hidden="true"><clipPath id="${id}"><path d="${s}"/></clipPath><g clip-path="url(#${id})"><path fill="${a}" d="M0 0h100v100H0z"/><path fill="${b}" d="M80 0q8 74-80 78v22h100V0z"/></g>${e.map(x=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fffdf6"/><circle cx="${x+dx}" cy="${y+2}" r="${r*.5}" fill="#1c1a2b"/>`).join('')}<path d="${mood<0?`M38 ${y+30}q12-10 24 0`:mood>0?`M36 ${y+20}q14 18 28 0z`:`M40 ${y+22}q10 8 20 0`}" fill="${mood>0?'#1c1a2b':'none'}" stroke="#1c1a2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${ACC[ac](y)}</svg>`};
 
 // ---------- sound ----------
 let ac;const wake=()=>{try{ac??=new AudioContext();ac.resume()}catch{}};addEventListener('pointerdown',wake);
@@ -2627,7 +2665,7 @@ const S={
    <button class="go" data-do="next" ${ps.length?'':'disabled'}>Start the game</button>`}
   if(V.ph==='ready')return bar(head)+`<div class="q" style="min-height:50vh"><h2 tabindex="-1">${esc(V.q)}</h2></div><p style="text-align:center;font-weight:700">Read it. Answers in a moment.</p>`;
   if(V.ph==='q')return bar(head)+`<div class="time" aria-hidden="true"><i id="tb"></i></div><div class="q"><h2 tabindex="-1">${esc(V.q)}</h2></div><div class="top"><span><span id="sec">${V.lim}</span> seconds left</span><span id="cnt"></span></div>${tiles()}${my?.k===V.k&&mode!=='solo'?'<p style="text-align:center;font-weight:700">Answer locked in</p>':''}${mode==='host'?'<button class="link" data-do="next">End this question now</button>':''}`;
-  if(V.ph==='show'){const got=my?.k===V.k,ok=got&&my.c===V.c;return bar(head)+(playing()?`<div class="res pop" role="status">${sprite(pid,ok?1:-1)}<div><strong>${ok?'Correct, +'+nice(s[1]):got?'Not this time':'Out of time'}</strong>${nice(s[0])} points${mode==='solo'?'':', '+nth(s[2])+' place'}${s[3]>1?', '+s[3]+' in a row':''}</div></div>`:'')+`<div class="q" style="min-height:0"><h2 tabindex="-1">${esc(V.q)}</h2></div>${tiles()}${V.w?`<p class="why">${esc(V.w)}</p>`:''}${nextBtn(V.i>=V.n-1?'See the final result':mode==='solo'?'Next question':'Show the leaderboard')}`}
+  if(V.ph==='show'){const got=my?.k===V.k,ok=got&&my.c===V.c;return bar(head)+(playing()?`<div class="res pop" role="status">${sprite(pid,ok?1:-1)}<div><strong>${ok?'Correct, +'+nice(s[1]):got?'Not this time':'Out of time'}</strong>${nice(s[0])} points${mode==='solo'||!s[0]?'':', '+nth(s[2])+' place'}${s[3]>1?', '+s[3]+' in a row':''}</div></div>`:'')+`<div class="q" style="min-height:0"><h2 tabindex="-1">${esc(V.q)}</h2></div>${tiles()}${V.w?`<p class="why">${esc(V.w)}</p>`:''}${nextBtn(V.i>=V.n-1?'See the final result':mode==='solo'?'Next question':'Show the leaderboard')}`}
   if(V.ph==='board')return bar(head)+`<div class="narrow"><h2 tabindex="-1">Leaderboard</h2>${board(V.top||[])}${playing()&&s[2]>5?`<p style="text-align:center;font-weight:700">You are ${nth(s[2])} with ${nice(s[0])}</p>`:''}${nextBtn('Next question')}</div>`;
   if(mode==='solo'){const g=H.P[pid].log.filter((a,i)=>a===H.qs[i].c).length;return bar('Finished')+`<div class="narrow"><div style="text-align:center;zoom:1.6" class="pop">${sprite(pid,g*2>=V.n?1:-1)}</div><div style="text-align:center"><h2 tabindex="-1">${g} of ${V.n} correct</h2><p>${nice(s[0])} points. ${H.best?'That is your best yet.':'Your best is '+nice(loc('best'))+'.'}</p></div><button class="go" data-do="again">Play again</button>${review()}</div>`}
   const t=V.top||[];return bar('Final result')+`<h2 tabindex="-1" style="text-align:center">${esc(t[0]?.[1]||'Nobody')} wins</h2><div class="pod">${[1,0,2].map(j=>t[j]?`<div class="pop">${sprite(t[j][0],1)}<p>${esc(t[j][1])}</p><div style="height:${[150,110,80][j]}px">${nth(j+1)}<br>${nice(t[j][2])}</div></div>`:'<span></span>').join('')}</div><div class="narrow">${t.length>3?board(t.slice(3)):''}${playing()?`<p style="text-align:center;font-weight:700">You finished ${nth(s[2])} with ${nice(s[0])} points</p>`:''}${H?'<button class="go" data-do="rematch">Play again with this group</button>':'<p class="note" style="text-align:center">Stay here if the host wants another round.</p>'}${review()}</div>`}
@@ -2636,7 +2674,7 @@ const mineList=()=>dbState==='load'?'<p>Loading your questions…</p>':mine.leng
 const render=()=>{const h=screen==='home';$('home').hidden=!h;$('app').hidden=h;if(h){shown='home';$('app').textContent='';return}
  const key=screen+(V&&screen==='game'?V.ph+V.k+lost:''),y=scrollY;$('app').innerHTML=S[screen]();if(key!==shown){shown=key;scrollTo(0,0);$('app').querySelector('h2')?.focus({preventScroll:true})}else scrollTo(0,y);tick();count()};
 let lastS=0;
-const tick=()=>{if(screen!=='game'||V?.ph!=='q')return;const e=performance.now()-startAt,l=Math.max(0,V.lim*1000-e),s=Math.ceil(l/1000),b=$('tb');if(b){b.style.width=l/V.lim/10+'%';$('sec').textContent=s;if(s<6)b.style.background='var(--red)'}
+const tick=()=>{if(screen!=='game'||V?.ph!=='q')return;const e=performance.now()-startAt,l=Math.max(0,V.lim*1000-e),s=Math.ceil(l/1000),b=$('tb');if(b){b.style.width=l/V.lim/10+'%';$('sec').textContent=s;if(s<6)b.style.background='#ff6a4d'}
  if(s!==lastS){lastS=s;if(s&&s<6)beep(880,0,.06);if(!s)document.querySelectorAll('[data-ans]').forEach(x=>x.disabled=true)}
  if(H&&e>V.lim*1000+(mode==='solo'?0:1300))reveal()};
 setInterval(tick,100);
@@ -2659,7 +2697,7 @@ const draft=()=>{if(screen==='write'&&$('fq'))ses('draft',edit={id:edit?.id,q:$(
 const busy=async(b,t,f)=>{const o=b?.textContent;if(b){b.disabled=true;b.textContent=t}try{await f()}catch(e){if(b?.isConnected){b.disabled=false;b.textContent=o}const m=e?.message||'Something went wrong. Try again.';($('err')||$('herr')).textContent=m}};
 const nick=()=>{name=$('nick').value.trim().slice(0,14);if(!name){$('err').textContent='Type a nickname first.';return false}loc('name',name);return true};
 const startSolo=()=>{if(!pool(opt.packs).length)return;newH('solo','');screen='game';begin()};
-const D={quit,async invite(){const url=inviteUrl(),say=m=>{if($('err'))$('err').textContent=m};if(navigator.share)try{return await navigator.share({title:'Ergo Bollywood quiz',text:'Join my Bollywood quiz. PIN '+H.pin,url})}catch(e){if(e.name==='AbortError')return}
+const D={quit,async invite(){const url=inviteUrl(),say=m=>{if($('err'))$('err').textContent=m};if(navigator.share)try{return await navigator.share({title:'Filmi Quiz',text:'Join my Bollywood quiz. PIN '+H.pin,url})}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(url);say('Link copied.')}catch{say(url)}},mute(){mute=!mute;loc('mute',mute);render()},
  next(){next();if(H?.ph==='end'&&mode==='solo'){}},
  solo:startSolo,again:startSolo,cancel(){edit=null;ses('draft',null);render()},
